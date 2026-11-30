@@ -941,7 +941,7 @@
 | [commit cpprefjp/site, 0dd78be, 141917f, 5254c5f, 866071a] | cpprefjp/compiler:1, cpprefjp/fixl:1, cpprefjp/addlang:1 | C++29 : 「consteval-only型の規則をconsteval-only値の規則へ置き換え」を追加。DRではない (close #1693) |
 | [commit cpprefjp/site, 49d6dd7] | cpprefjp/link:1, cpprefjp/compiler:1, cpprefjp/addlang:1 | C++26 : 「SFINAEが適用される「直接文脈」を定義」を追加 (close #1629) |
 | [commit cpprefjp/site, 6ca95c9] | cpprefjp/link:1, cpprefjp/fixl:3, cpprefjp/addref:1 | error_code / error_category : C++29対応としてformatter特殊化を追加。エラーメッセージのエンコーディングを規定 (close #1700) |
-| [commit cpprefjp/site, 813115d, 4c8ab89] | cpprefjp/compiler:1, cpprefjp/fixl:1, cpprefjp/addlang:1 | C++29: 「`#embed`に`offset`パラメータを追加」を追加 (close #1696) |
+| [commit cpprefjp/site, 813115d, 4c8ab89] | cpprefjp/compiler:1, cpprefjp/fixm:1, cpprefjp/addlang:1 | C++29: 「`#embed`に`offset`パラメータを追加」を追加 (close #1696) |
 | [commit cpprefjp/site, 9fde0d0] | cpprefjp/link:1, cpprefjp/compiler:1, cpprefjp/fixl:1, cpprefjp/addref:1, cpprefjp/addlang:1 | C++23とC++26の生存期間周りに対応 (close #1409, #1100, #1628) |
 | [commit cpprefjp/site, d01d13d] | cpprefjp/link:2 | リンク切れのページを差し替え (close #1754) |
 | [commit cpprefjp/site, d36f0d4] | cpprefjp/link:1, cpprefjp/addref:2 | expected : C++29対応としてhas_errorメンバ関数を追加 (close #1697) |
@@ -1026,7 +1026,11 @@
 | [commit cpprefjp/site, 213f89d] | cpprefjp/fixm:1 | MSVC : 次のリリースで、C++23が正式機能となる |
 | [commit cpprefjp/site, 6c10528] | cpprefjp/link:1 | リンク切れを修正 (close #1785) |
 | [commit cpprefjp/site_generator, 160e85e, 2ce6b71, 46c8876, 533bf5f, e2af656, f4185da, f95588d] | ignore | markdown_to_htmlとの履歴統合により再出現したコミット。過去年にcpprefjp/markdown_to_htmlとして計上済み |
-| [commit cpprefjp/site, 82e6010, 36edbb5, e5269ea, b5138ad, e28b3a7, f9a5a6e, 61fb542, 5053419, 3d2f610, 011940c, 5076a48, e84d0d7, e7a023c, 7929ccf, 272eede, a73ff94, e576be3, b0cbaba, 5eaa64e, 4f4a3bd, 03d4d11, afff35f, d1fca52, a598a1e] | ignore | 2026年分の貢献ポイントを集計 (集計作業のため対象外) |
+| [commit cpprefjp/site, 82e6010, 36edbb5, e5269ea, b5138ad, e28b3a7, f9a5a6e, 61fb542, 5053419, 3d2f610, 011940c, 5076a48, e84d0d7, e7a023c, 7929ccf, 272eede, a73ff94, e576be3, b0cbaba, 5eaa64e, 4f4a3bd, 03d4d11, afff35f, d1fca52, a598a1e, 8ac4b6b] | ignore | 2026年分の貢献ポイントを集計 (集計作業のため対象外) |
+| [commit cpprefjp/site, 9d3c3d4] | cpprefjp/compiler:1, cpprefjp/fixm:1 | C++29 後置インクリメント・デクリメント演算のdefault定義 : Clangで実装された |
+| [commit cpprefjp/site, 3519698] | cpprefjp/compiler:2, cpprefjp/fixm:1 | Visual Studio 2026 Version 18.12に対応 |
+| [commit cpprefjp/site, 4c6f1fe] | cpprefjp/fixm:1 | _MSC_FULL_VERを省略可にした |
+| [commit cpprefjp/site_generator, 808b41c] | tool/fixbug:1 | 編集者アイコンの初回表示でレイアウト計算が早すぎる問題を修正 |
 
 
 ## [rotarymars](https://github.com/rotarymars)
@@ -1285,6 +1289,39 @@
 | [commit cpprefjp/site, 35f668f] | cpprefjp/fixm:1 | shared_ptr の operator&lt;=> : (2)の戻り値が宣言されていない変数を参照していたのを修正 |
 | [commit cpprefjp/site, 5113f25] | cpprefjp/fixm:1 | exception::what : 基底クラスの宣言にoverrideが付いており、存在しないC++17版が記載されていたのを修正 |
 | [commit cpprefjp/site, 6ebc4b8] | cpprefjp/fixm:1 | bad_optional_access のデストラクタ : 概要がbad_array_new_lengthのコピーのままだったのを修正 |
+| [commit cpprefjp/site, 30c4c19] | cpprefjp/fixm:1 | fixing defaulted_and_deleted_functions wrong sample |
+| [commit cpprefjp/site, 34e4283] | cpprefjp/fixm:1 | fixing contracts wrong note |
+| [commit cpprefjp/site, 7fba7eb] | cpprefjp/fixm:2 | fixing relaxing_constraints_on_constexpr wrong note |
+| [commit cpprefjp/site, cfda71c] | cpprefjp/fixm:1 | fixing alignas wrong sample |
+| [commit cpprefjp/site, 4a2090b] | cpprefjp/fixm:1 | fixing invoke_default_contract_violation_handler wrong note |
+| [commit cpprefjp/site, 4f9db27] | cpprefjp/fixm:1 | fixing to_chars wrong note |
+| [commit cpprefjp/site, ca9366b] | cpprefjp/fixm:1 | fixing wrong overload |
+| [commit cpprefjp/site, daa885a] | cpprefjp/fixm:1 | fixing replace_copy_if wrong sample |
+| [commit cpprefjp/site, ec207f2] | cpprefjp/fixm:1 | fixing local_time wrong sample |
+| [commit cpprefjp/site, 0efdcfd] | cpprefjp/fixm:1 | fixing saturating_cast wrong note |
+| [commit cpprefjp/site, 12646da, bebc548] | cpprefjp/fixm:1 | fixing shared_lock constructor wrong postcondition |
+| [commit cpprefjp/site, 1288509] | cpprefjp/fixm:1 | fixing flat_set, flat_multiset uses_allocator wrong signature |
+| [commit cpprefjp/site, 2033c44] | cpprefjp/fixm:1 | fixing match_results swap wrong signature |
+| [commit cpprefjp/site, 3feb4ac] | cpprefjp/fixm:1 | fixing symlink_status wrong sample |
+| [commit cpprefjp/site, 67bcea5] | cpprefjp/fixm:1 | fixing run_loop::get_scheduler wrong sample |
+| [commit cpprefjp/site, 73c4bd5] | cpprefjp/fixm:1 | fixing shared_lock::try_lock_for wrong note |
+| [commit cpprefjp/site, 88cbb04] | cpprefjp/fixm:1 | fixing directory_iterator::operator-> wrong signature |
+| [commit cpprefjp/site, b3121f4] | cpprefjp/fixm:2 | fixing shared_ptr atomic_compare_exchange_strong_explicit, weak_explicit wrong note |
+| [commit cpprefjp/site, c5b9980] | cpprefjp/fixm:1 | fixing basic_string::append_range wrong signature |
+| [commit cpprefjp/site, cfea443] | cpprefjp/fixm:1 | fixing auto_cast wrong sample |
+| [commit cpprefjp/site, dda4b19] | cpprefjp/fixm:1 | fixing shared_lock::try_lock_until wrong note |
+| [commit cpprefjp/site, e08262c] | cpprefjp/fixm:1 | fixing nullptr wrong note |
+| [commit cpprefjp/site, f62f8ba] | cpprefjp/fixm:1 | fixing flat_set uses_allocator wrong signature |
+| [commit cpprefjp/site_generator, 0550b72, 95a0078, b1797fe] | tool/addl:1 | ページを編集した人のGitHubアイコンを表示 (close #83) |
+| [commit cpprefjp/site, 678ee72] | cpprefjp/fixm:1 | fixing algorithm heap wrong translation |
+| [commit cpprefjp/site, 05b2049] | cpprefjp/fixm:1 | fixing copysign wrong implementation example |
+| [commit cpprefjp/site, 248171d] | cpprefjp/fixm:1 | fixing file_time wrong output example |
+| [commit cpprefjp/site, 5247fb2] | cpprefjp/fixm:1 | fixing ranges::equal_range wrong sample |
+| [commit cpprefjp/site, b4a60cf] | cpprefjp/fixm:1 | fixing barrier wrong sample |
+| [commit cpprefjp/site, d1d7e21] | cpprefjp/fixm:1 | fixing ranges::lower_bound wrong sample |
+| [commit cpprefjp/site, dbd60ff] | cpprefjp/fixm:1 | fixing barrier constructor wrong sample |
+| [commit cpprefjp/site, 4ea1166] | tool/adds:1 | build icons on page |
+| [commit cpprefjp/site, aa0ec82] | cpprefjp/fixm:1 | fixing complex proj wrong version |
 
 
 ## [yohhoy](https://github.com/yohhoy)
@@ -1759,6 +1796,15 @@
 | [commit cpprefjp/site, 7759d18] | cpprefjp/fixm:1 | exception : デストラクタのC++98の宣言にthrow()を追加 |
 
 
+## [y121516](https://github.com/y121516)
+
+| コミット | タグ | 説明 |
+|----------|------|------|
+| [commit cpprefjp/site, 16eeb4a] | cpprefjp/fixl:1 | Visual Studio 2026 Version 18.0.0～18.11.4を追加 |
+| [commit cpprefjp/site, ebaa386] | cpprefjp/fixm:1 | Visual Studio 2026のバージョン情報を3件修正 |
+| [commit cpprefjp/site, b08b650] | cpprefjp/fixm:1 | Visual Studio 2026 Version 18.12.1を追加 |
+
+
 ## [yumetodo](https://github.com/yumetodo)
 
 | コミット | タグ | 説明 |
@@ -1790,19 +1836,20 @@
 | [commit cpprefjp/site, a01a6ba] | cpprefjp/fixm:1 | shared_ptr: 別名コンストラクタの説明を修正 |
 
 
+## [Gumichocopengin8](https://github.com/Gumichocopengin8)
+
+| コミット | タグ | 説明 |
+|----------|------|------|
+| [commit cpprefjp/site, 6327f23] | cpprefjp/link:1 | fix: add a relative page like for `[[likely]]/[[unlikely]]` page |
+| [commit cpprefjp/site, 6327f23] | cpprefjp/link:1 | fix: add a relative page like for `[[likely]]/[[unlikely]]` page |
+
+
 ## [Ryoga-exe](https://github.com/Ryoga-exe)
 
 | コミット | タグ | 説明 |
 |----------|------|------|
 | [commit cpprefjp/site, 801c37f] | cpprefjp/typo:1 | fix typo in `reference/algorithm/minmax_element.md` |
 | [commit cpprefjp/site, 971dd4b] | cpprefjp/typo:2 | fix typo in reference/execution/execution/{spawn.md,spawn_future.md} |
-
-
-## [Gumichocopengin8](https://github.com/Gumichocopengin8)
-
-| コミット | タグ | 説明 |
-|----------|------|------|
-| [commit cpprefjp/site, 6327f23] | cpprefjp/link:1 | fix: add a relative page like for `[[likely]]/[[unlikely]]` page |
 
 
 ## [yknishidate](https://github.com/yknishidate)
