@@ -179,8 +179,8 @@
     <p class="text-right"><small>
       最終更新日時:
       <time itemprop="datePublished" class="js-local-time"
-            datetime="2026-11-09T18:10:27+09:00">
-        2026年11月09日 18時10分27秒 (JST)
+            datetime="2026-11-30T16:47:02+09:00">
+        2026年11月30日 16時47分02秒 (JST)
       </time>
       <br/>
       <span itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -209,6 +209,88 @@
           + pad(d.getHours()) + '時' + pad(d.getMinutes()) + '分' + pad(d.getSeconds()) + '秒'
           + (tz ? ' (' + tz + ')' : '');
       }
+    })();
+    </script>
+  
+  
+    <style>
+    .contributors .contributor-icon {
+      display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 50%;
+      box-shadow: 0 0 0 1px #1f232826; vertical-align: middle; margin-left: 3px;
+      text-align: center; color: #999; background: #eee;
+    }
+    .contributors .contributors-more {
+      display: inline-block; min-width: 20px; height: 20px; line-height: 20px; padding: 0 5px; border: 0; border-radius: 10px;
+      box-shadow: 0 0 0 1px #1f232826; vertical-align: middle; margin-left: 3px;
+      font-size: 11px; color: #555; background: #eee; cursor: pointer;
+    }
+    /* kunai の CSS では .edit-button .text-right が inline-flex になり、アイコンが縮んで
+       1 行に詰め込まれてしまうので、.text-right は使わずに幅いっぱいのブロックとして表示する */
+    .contributors { text-align: right; align-self: stretch; }
+    .contributors.is-collapsed { white-space: nowrap; overflow: hidden; }
+    </style>
+    <p class="contributors">
+      
+        
+          <a class="contributor" href="https://github.com/faithandbrave" target="_blank" title="faithandbrave (26 コミット)" itemprop="contributor" itemscope itemtype="http://schema.org/Person"
+            ><meta itemprop="name" content="Akira Takahashi" /><link itemprop="url" href="https://github.com/faithandbrave" /><img class="contributor-icon" src="https://github.com/faithandbrave.png?size=40" alt="faithandbrave" width="20" height="20" loading="lazy"></a>
+        
+      
+      <button type="button" class="contributors-more" style="display: none;"></button>
+    </p>
+    <script>
+    (function () {
+      // 編集者アイコンを画面幅に収まる人数だけ (最終編集日時が新しい順に) 1 行で表示し、
+      // 収まらない分は「+N」にまとめる。「+N」を押すと全員を表示する。
+      // JS が無効な環境では全員を折り返して表示する。
+      var rows = document.querySelectorAll('.contributors');
+      var row = rows[rows.length - 1];
+      var items = row.querySelectorAll('.contributor');
+      var more = row.querySelector('.contributors-more');
+      var expanded = false;
+
+      // 先頭から count 人を表示し、残りを「+N」にまとめたときに 1 行に収まるか
+      function fits(count) {
+        for (var i = 0; i < items.length; i++) { items[i].style.display = i < count ? '' : 'none'; }
+        more.textContent = '+' + (items.length - count);
+        more.title = '他 ' + (items.length - count) + ' 人を表示';
+        more.style.display = count < items.length ? '' : 'none';
+        return row.scrollWidth <= row.clientWidth;
+      }
+
+      function layout() {
+        if (expanded) { return; }
+        row.classList.add('is-collapsed');
+        if (fits(items.length)) { return; }
+        // 収まる最大の人数を二分探索する
+        var lo = 0, hi = items.length - 1;
+        while (lo < hi) {
+          var mid = Math.ceil((lo + hi) / 2);
+          if (fits(mid)) { lo = mid; } else { hi = mid - 1; }
+        }
+        fits(lo);
+      }
+
+      more.addEventListener('click', function () {
+        expanded = true;
+        row.classList.remove('is-collapsed');
+        more.style.display = 'none';
+        for (var i = 0; i < items.length; i++) { items[i].style.display = ''; }
+      });
+
+      var scheduled = false;
+      window.addEventListener('resize', function () {
+        if (scheduled) { return; }
+        scheduled = true;
+        window.requestAnimationFrame(function () { scheduled = false; layout(); });
+      });
+      // このスクリプトはドキュメントのパース中に実行されるため、この時点の
+      // clientWidth はページ全体のレイアウトが確定する前の値になる。
+      // レイアウト確定後 (DOMContentLoaded) と、画像の読み込みで
+      // スクロールバーが出て幅が変わる場合のため load でも測り直す。
+      layout();
+      document.addEventListener('DOMContentLoaded', layout);
+      window.addEventListener('load', layout);
     })();
     </script>
   
@@ -4915,7 +4997,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/cpprefjp/site/commit/813115d" target="_blank">813115d</a> <a href="https://github.com/cpprefjp/site/commit/4c8ab89" target="_blank">4c8ab89</a></td>
-<td>cpprefjp/compiler:1, cpprefjp/fixl:1, cpprefjp/addlang:1</td>
+<td>cpprefjp/compiler:1, cpprefjp/fixm:1, cpprefjp/addlang:1</td>
 <td>C++29: 「<code>#embed</code>に<code>offset</code>パラメータを追加」を追加 (close #1696)</td>
 </tr>
 <tr>
@@ -5339,9 +5421,29 @@
 <td>markdown_to_htmlとの履歴統合により再出現したコミット。過去年にcpprefjp/markdown_to_htmlとして計上済み</td>
 </tr>
 <tr>
-<td><a href="https://github.com/cpprefjp/site/commit/82e6010" target="_blank">82e6010</a> <a href="https://github.com/cpprefjp/site/commit/36edbb5" target="_blank">36edbb5</a> <a href="https://github.com/cpprefjp/site/commit/e5269ea" target="_blank">e5269ea</a> <a href="https://github.com/cpprefjp/site/commit/b5138ad" target="_blank">b5138ad</a> <a href="https://github.com/cpprefjp/site/commit/e28b3a7" target="_blank">e28b3a7</a> <a href="https://github.com/cpprefjp/site/commit/f9a5a6e" target="_blank">f9a5a6e</a> <a href="https://github.com/cpprefjp/site/commit/61fb542" target="_blank">61fb542</a> <a href="https://github.com/cpprefjp/site/commit/5053419" target="_blank">5053419</a> <a href="https://github.com/cpprefjp/site/commit/3d2f610" target="_blank">3d2f610</a> <a href="https://github.com/cpprefjp/site/commit/011940c" target="_blank">011940c</a> <a href="https://github.com/cpprefjp/site/commit/5076a48" target="_blank">5076a48</a> <a href="https://github.com/cpprefjp/site/commit/e84d0d7" target="_blank">e84d0d7</a> <a href="https://github.com/cpprefjp/site/commit/e7a023c" target="_blank">e7a023c</a> <a href="https://github.com/cpprefjp/site/commit/7929ccf" target="_blank">7929ccf</a> <a href="https://github.com/cpprefjp/site/commit/272eede" target="_blank">272eede</a> <a href="https://github.com/cpprefjp/site/commit/a73ff94" target="_blank">a73ff94</a> <a href="https://github.com/cpprefjp/site/commit/e576be3" target="_blank">e576be3</a> <a href="https://github.com/cpprefjp/site/commit/b0cbaba" target="_blank">b0cbaba</a> <a href="https://github.com/cpprefjp/site/commit/5eaa64e" target="_blank">5eaa64e</a> <a href="https://github.com/cpprefjp/site/commit/4f4a3bd" target="_blank">4f4a3bd</a> <a href="https://github.com/cpprefjp/site/commit/03d4d11" target="_blank">03d4d11</a> <a href="https://github.com/cpprefjp/site/commit/afff35f" target="_blank">afff35f</a> <a href="https://github.com/cpprefjp/site/commit/d1fca52" target="_blank">d1fca52</a> <a href="https://github.com/cpprefjp/site/commit/a598a1e" target="_blank">a598a1e</a></td>
+<td><a href="https://github.com/cpprefjp/site/commit/82e6010" target="_blank">82e6010</a> <a href="https://github.com/cpprefjp/site/commit/36edbb5" target="_blank">36edbb5</a> <a href="https://github.com/cpprefjp/site/commit/e5269ea" target="_blank">e5269ea</a> <a href="https://github.com/cpprefjp/site/commit/b5138ad" target="_blank">b5138ad</a> <a href="https://github.com/cpprefjp/site/commit/e28b3a7" target="_blank">e28b3a7</a> <a href="https://github.com/cpprefjp/site/commit/f9a5a6e" target="_blank">f9a5a6e</a> <a href="https://github.com/cpprefjp/site/commit/61fb542" target="_blank">61fb542</a> <a href="https://github.com/cpprefjp/site/commit/5053419" target="_blank">5053419</a> <a href="https://github.com/cpprefjp/site/commit/3d2f610" target="_blank">3d2f610</a> <a href="https://github.com/cpprefjp/site/commit/011940c" target="_blank">011940c</a> <a href="https://github.com/cpprefjp/site/commit/5076a48" target="_blank">5076a48</a> <a href="https://github.com/cpprefjp/site/commit/e84d0d7" target="_blank">e84d0d7</a> <a href="https://github.com/cpprefjp/site/commit/e7a023c" target="_blank">e7a023c</a> <a href="https://github.com/cpprefjp/site/commit/7929ccf" target="_blank">7929ccf</a> <a href="https://github.com/cpprefjp/site/commit/272eede" target="_blank">272eede</a> <a href="https://github.com/cpprefjp/site/commit/a73ff94" target="_blank">a73ff94</a> <a href="https://github.com/cpprefjp/site/commit/e576be3" target="_blank">e576be3</a> <a href="https://github.com/cpprefjp/site/commit/b0cbaba" target="_blank">b0cbaba</a> <a href="https://github.com/cpprefjp/site/commit/5eaa64e" target="_blank">5eaa64e</a> <a href="https://github.com/cpprefjp/site/commit/4f4a3bd" target="_blank">4f4a3bd</a> <a href="https://github.com/cpprefjp/site/commit/03d4d11" target="_blank">03d4d11</a> <a href="https://github.com/cpprefjp/site/commit/afff35f" target="_blank">afff35f</a> <a href="https://github.com/cpprefjp/site/commit/d1fca52" target="_blank">d1fca52</a> <a href="https://github.com/cpprefjp/site/commit/a598a1e" target="_blank">a598a1e</a> <a href="https://github.com/cpprefjp/site/commit/8ac4b6b" target="_blank">8ac4b6b</a></td>
 <td>ignore</td>
 <td>2026年分の貢献ポイントを集計 (集計作業のため対象外)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/9d3c3d4" target="_blank">9d3c3d4</a></td>
+<td>cpprefjp/compiler:1, cpprefjp/fixm:1</td>
+<td>C++29 後置インクリメント・デクリメント演算のdefault定義 : Clangで実装された</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/3519698" target="_blank">3519698</a></td>
+<td>cpprefjp/compiler:2, cpprefjp/fixm:1</td>
+<td>Visual Studio 2026 Version 18.12に対応</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/4c6f1fe" target="_blank">4c6f1fe</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>_MSC_FULL_VERを省略可にした</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site_generator/commit/808b41c" target="_blank">808b41c</a></td>
+<td>tool/fixbug:1</td>
+<td>編集者アイコンの初回表示でレイアウト計算が早すぎる問題を修正</td>
 </tr>
 </tbody>
 </table>
@@ -6614,6 +6716,171 @@
 <td><a href="https://github.com/cpprefjp/site/commit/6ebc4b8" target="_blank">6ebc4b8</a></td>
 <td>cpprefjp/fixm:1</td>
 <td>bad_optional_access のデストラクタ : 概要がbad_array_new_lengthのコピーのままだったのを修正</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/30c4c19" target="_blank">30c4c19</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing defaulted_and_deleted_functions wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/34e4283" target="_blank">34e4283</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing contracts wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/7fba7eb" target="_blank">7fba7eb</a></td>
+<td>cpprefjp/fixm:2</td>
+<td>fixing relaxing_constraints_on_constexpr wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/cfda71c" target="_blank">cfda71c</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing alignas wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/4a2090b" target="_blank">4a2090b</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing invoke_default_contract_violation_handler wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/4f9db27" target="_blank">4f9db27</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing to_chars wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/ca9366b" target="_blank">ca9366b</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing wrong overload</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/daa885a" target="_blank">daa885a</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing replace_copy_if wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/ec207f2" target="_blank">ec207f2</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing local_time wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/0efdcfd" target="_blank">0efdcfd</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing saturating_cast wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/12646da" target="_blank">12646da</a> <a href="https://github.com/cpprefjp/site/commit/bebc548" target="_blank">bebc548</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing shared_lock constructor wrong postcondition</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/1288509" target="_blank">1288509</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing flat_set, flat_multiset uses_allocator wrong signature</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/2033c44" target="_blank">2033c44</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing match_results swap wrong signature</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/3feb4ac" target="_blank">3feb4ac</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing symlink_status wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/67bcea5" target="_blank">67bcea5</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing run_loop::get_scheduler wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/73c4bd5" target="_blank">73c4bd5</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing shared_lock::try_lock_for wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/88cbb04" target="_blank">88cbb04</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing directory_iterator::operator-&gt; wrong signature</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/b3121f4" target="_blank">b3121f4</a></td>
+<td>cpprefjp/fixm:2</td>
+<td>fixing shared_ptr atomic_compare_exchange_strong_explicit, weak_explicit wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/c5b9980" target="_blank">c5b9980</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing basic_string::append_range wrong signature</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/cfea443" target="_blank">cfea443</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing auto_cast wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/dda4b19" target="_blank">dda4b19</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing shared_lock::try_lock_until wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/e08262c" target="_blank">e08262c</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing nullptr wrong note</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/f62f8ba" target="_blank">f62f8ba</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing flat_set uses_allocator wrong signature</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site_generator/commit/0550b72" target="_blank">0550b72</a> <a href="https://github.com/cpprefjp/site_generator/commit/95a0078" target="_blank">95a0078</a> <a href="https://github.com/cpprefjp/site_generator/commit/b1797fe" target="_blank">b1797fe</a></td>
+<td>tool/addl:1</td>
+<td>ページを編集した人のGitHubアイコンを表示 (close #83)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/678ee72" target="_blank">678ee72</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing algorithm heap wrong translation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/05b2049" target="_blank">05b2049</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing copysign wrong implementation example</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/248171d" target="_blank">248171d</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing file_time wrong output example</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/5247fb2" target="_blank">5247fb2</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing ranges::equal_range wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/b4a60cf" target="_blank">b4a60cf</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing barrier wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/d1d7e21" target="_blank">d1d7e21</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing ranges::lower_bound wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/dbd60ff" target="_blank">dbd60ff</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing barrier constructor wrong sample</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/4ea1166" target="_blank">4ea1166</a></td>
+<td>tool/adds:1</td>
+<td>build icons on page</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/aa0ec82" target="_blank">aa0ec82</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>fixing complex proj wrong version</td>
 </tr>
 </tbody>
 </table>
@@ -8761,6 +9028,33 @@
 </tr>
 </tbody>
 </table>
+<h2><a href="https://github.com/y121516" target="_blank">y121516</a></h2>
+<table border="1" bordercolor="#888" style="border-collapse:collapse">
+<thead>
+<tr>
+<th>コミット</th>
+<th>タグ</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/16eeb4a" target="_blank">16eeb4a</a></td>
+<td>cpprefjp/fixl:1</td>
+<td>Visual Studio 2026 Version 18.0.0～18.11.4を追加</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/ebaa386" target="_blank">ebaa386</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>Visual Studio 2026のバージョン情報を3件修正</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/b08b650" target="_blank">b08b650</a></td>
+<td>cpprefjp/fixm:1</td>
+<td>Visual Studio 2026 Version 18.12.1を追加</td>
+</tr>
+</tbody>
+</table>
 <h2><a href="https://github.com/yumetodo" target="_blank">yumetodo</a></h2>
 <table border="1" bordercolor="#888" style="border-collapse:collapse">
 <thead>
@@ -8844,6 +9138,28 @@
 </tr>
 </tbody>
 </table>
+<h2><a href="https://github.com/Gumichocopengin8" target="_blank">Gumichocopengin8</a></h2>
+<table border="1" bordercolor="#888" style="border-collapse:collapse">
+<thead>
+<tr>
+<th>コミット</th>
+<th>タグ</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/6327f23" target="_blank">6327f23</a></td>
+<td>cpprefjp/link:1</td>
+<td>fix: add a relative page like for <code>[[likely]]/[[unlikely]]</code> page</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cpprefjp/site/commit/6327f23" target="_blank">6327f23</a></td>
+<td>cpprefjp/link:1</td>
+<td>fix: add a relative page like for <code>[[likely]]/[[unlikely]]</code> page</td>
+</tr>
+</tbody>
+</table>
 <h2><a href="https://github.com/Ryoga-exe" target="_blank">Ryoga-exe</a></h2>
 <table border="1" bordercolor="#888" style="border-collapse:collapse">
 <thead>
@@ -8863,23 +9179,6 @@
 <td><a href="https://github.com/cpprefjp/site/commit/971dd4b" target="_blank">971dd4b</a></td>
 <td>cpprefjp/typo:2</td>
 <td>fix typo in reference/execution/execution/{spawn.md,spawn_future.md}</td>
-</tr>
-</tbody>
-</table>
-<h2><a href="https://github.com/Gumichocopengin8" target="_blank">Gumichocopengin8</a></h2>
-<table border="1" bordercolor="#888" style="border-collapse:collapse">
-<thead>
-<tr>
-<th>コミット</th>
-<th>タグ</th>
-<th>説明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/cpprefjp/site/commit/6327f23" target="_blank">6327f23</a></td>
-<td>cpprefjp/link:1</td>
-<td>fix: add a relative page like for <code>[[likely]]/[[unlikely]]</code> page</td>
 </tr>
 </tbody>
 </table>

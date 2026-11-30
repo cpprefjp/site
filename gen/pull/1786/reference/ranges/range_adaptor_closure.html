@@ -224,6 +224,98 @@
     })();
     </script>
   
+  
+    <style>
+    .contributors .contributor-icon {
+      display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 50%;
+      box-shadow: 0 0 0 1px #1f232826; vertical-align: middle; margin-left: 3px;
+      text-align: center; color: #999; background: #eee;
+    }
+    .contributors .contributors-more {
+      display: inline-block; min-width: 20px; height: 20px; line-height: 20px; padding: 0 5px; border: 0; border-radius: 10px;
+      box-shadow: 0 0 0 1px #1f232826; vertical-align: middle; margin-left: 3px;
+      font-size: 11px; color: #555; background: #eee; cursor: pointer;
+    }
+    /* kunai の CSS では .edit-button .text-right が inline-flex になり、アイコンが縮んで
+       1 行に詰め込まれてしまうので、.text-right は使わずに幅いっぱいのブロックとして表示する */
+    .contributors { text-align: right; align-self: stretch; }
+    .contributors.is-collapsed { white-space: nowrap; overflow: hidden; }
+    </style>
+    <p class="contributors">
+      
+        
+          <a class="contributor" href="https://github.com/faithandbrave" target="_blank" title="faithandbrave (3 コミット)" itemprop="contributor" itemscope itemtype="http://schema.org/Person"
+            ><meta itemprop="name" content="Akira Takahashi" /><link itemprop="url" href="https://github.com/faithandbrave" /><img class="contributor-icon" src="https://github.com/faithandbrave.png?size=40" alt="faithandbrave" width="20" height="20" loading="lazy"></a>
+        
+      
+        
+          <a class="contributor" href="https://github.com/rotarymars" target="_blank" title="rotarymars (1 コミット)" itemprop="contributor" itemscope itemtype="http://schema.org/Person"
+            ><meta itemprop="name" content="rotarymars" /><link itemprop="url" href="https://github.com/rotarymars" /><img class="contributor-icon" src="https://github.com/rotarymars.png?size=40" alt="rotarymars" width="20" height="20" loading="lazy"></a>
+        
+      
+        
+          <a class="contributor" href="https://github.com/tetsurom" target="_blank" title="tetsurom (6 コミット)" itemprop="contributor" itemscope itemtype="http://schema.org/Person"
+            ><meta itemprop="name" content="Tetsuro Matsumura" /><link itemprop="url" href="https://github.com/tetsurom" /><img class="contributor-icon" src="https://github.com/tetsurom.png?size=40" alt="tetsurom" width="20" height="20" loading="lazy"></a>
+        
+      
+      <button type="button" class="contributors-more" style="display: none;"></button>
+    </p>
+    <script>
+    (function () {
+      // 編集者アイコンを画面幅に収まる人数だけ (最終編集日時が新しい順に) 1 行で表示し、
+      // 収まらない分は「+N」にまとめる。「+N」を押すと全員を表示する。
+      // JS が無効な環境では全員を折り返して表示する。
+      var rows = document.querySelectorAll('.contributors');
+      var row = rows[rows.length - 1];
+      var items = row.querySelectorAll('.contributor');
+      var more = row.querySelector('.contributors-more');
+      var expanded = false;
+
+      // 先頭から count 人を表示し、残りを「+N」にまとめたときに 1 行に収まるか
+      function fits(count) {
+        for (var i = 0; i < items.length; i++) { items[i].style.display = i < count ? '' : 'none'; }
+        more.textContent = '+' + (items.length - count);
+        more.title = '他 ' + (items.length - count) + ' 人を表示';
+        more.style.display = count < items.length ? '' : 'none';
+        return row.scrollWidth <= row.clientWidth;
+      }
+
+      function layout() {
+        if (expanded) { return; }
+        row.classList.add('is-collapsed');
+        if (fits(items.length)) { return; }
+        // 収まる最大の人数を二分探索する
+        var lo = 0, hi = items.length - 1;
+        while (lo < hi) {
+          var mid = Math.ceil((lo + hi) / 2);
+          if (fits(mid)) { lo = mid; } else { hi = mid - 1; }
+        }
+        fits(lo);
+      }
+
+      more.addEventListener('click', function () {
+        expanded = true;
+        row.classList.remove('is-collapsed');
+        more.style.display = 'none';
+        for (var i = 0; i < items.length; i++) { items[i].style.display = ''; }
+      });
+
+      var scheduled = false;
+      window.addEventListener('resize', function () {
+        if (scheduled) { return; }
+        scheduled = true;
+        window.requestAnimationFrame(function () { scheduled = false; layout(); });
+      });
+      // このスクリプトはドキュメントのパース中に実行されるため、この時点の
+      // clientWidth はページ全体のレイアウトが確定する前の値になる。
+      // レイアウト確定後 (DOMContentLoaded) と、画像の読み込みで
+      // スクロールバーが出て幅が変わる場合のため load でも測り直す。
+      layout();
+      document.addEventListener('DOMContentLoaded', layout);
+      window.addEventListener('load', layout);
+    })();
+    </script>
+  
 
         <p class="text-right">
           <a class="history" target="_blank" href="https://github.com/cpprefjp/site/commits/master/reference/ranges/range_adaptor_closure.md">

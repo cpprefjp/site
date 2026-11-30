@@ -167,8 +167,8 @@
     <p class="text-right"><small>
       最終更新日時:
       <time itemprop="datePublished" class="js-local-time"
-            datetime="2026-11-09T17:59:40+09:00">
-        2026年11月09日 17時59分40秒 (JST)
+            datetime="2026-11-30T16:47:02+09:00">
+        2026年11月30日 16時47分02秒 (JST)
       </time>
       <br/>
       <span itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -197,6 +197,103 @@
           + pad(d.getHours()) + '時' + pad(d.getMinutes()) + '分' + pad(d.getSeconds()) + '秒'
           + (tz ? ' (' + tz + ')' : '');
       }
+    })();
+    </script>
+  
+  
+    <style>
+    .contributors .contributor-icon {
+      display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 50%;
+      box-shadow: 0 0 0 1px #1f232826; vertical-align: middle; margin-left: 3px;
+      text-align: center; color: #999; background: #eee;
+    }
+    .contributors .contributors-more {
+      display: inline-block; min-width: 20px; height: 20px; line-height: 20px; padding: 0 5px; border: 0; border-radius: 10px;
+      box-shadow: 0 0 0 1px #1f232826; vertical-align: middle; margin-left: 3px;
+      font-size: 11px; color: #555; background: #eee; cursor: pointer;
+    }
+    /* kunai の CSS では .edit-button .text-right が inline-flex になり、アイコンが縮んで
+       1 行に詰め込まれてしまうので、.text-right は使わずに幅いっぱいのブロックとして表示する */
+    .contributors { text-align: right; align-self: stretch; }
+    .contributors.is-collapsed { white-space: nowrap; overflow: hidden; }
+    </style>
+    <p class="contributors">
+      
+        
+          <a class="contributor" href="https://github.com/faithandbrave" target="_blank" title="faithandbrave (36 コミット)" itemprop="contributor" itemscope itemtype="http://schema.org/Person"
+            ><meta itemprop="name" content="Akira Takahashi" /><link itemprop="url" href="https://github.com/faithandbrave" /><img class="contributor-icon" src="https://github.com/faithandbrave.png?size=40" alt="faithandbrave" width="20" height="20" loading="lazy"></a>
+        
+      
+        
+          <a class="contributor" href="https://github.com/akinomyoga" target="_blank" title="akinomyoga (2 コミット)" itemprop="contributor" itemscope itemtype="http://schema.org/Person"
+            ><meta itemprop="name" content="Koichi Murase" /><link itemprop="url" href="https://github.com/akinomyoga" /><img class="contributor-icon" src="https://github.com/akinomyoga.png?size=40" alt="akinomyoga" width="20" height="20" loading="lazy"></a>
+        
+      
+        
+          <a class="contributor" href="https://github.com/yohhoy" target="_blank" title="yohhoy (1 コミット)" itemprop="contributor" itemscope itemtype="http://schema.org/Person"
+            ><meta itemprop="name" content="yoh" /><link itemprop="url" href="https://github.com/yohhoy" /><img class="contributor-icon" src="https://github.com/yohhoy.png?size=40" alt="yohhoy" width="20" height="20" loading="lazy"></a>
+        
+      
+        
+          <a class="contributor" href="https://github.com/ROCKTAKEY" target="_blank" title="ROCKTAKEY (1 コミット)" itemprop="contributor" itemscope itemtype="http://schema.org/Person"
+            ><meta itemprop="name" content="ROCKTAKEY" /><link itemprop="url" href="https://github.com/ROCKTAKEY" /><img class="contributor-icon" src="https://github.com/ROCKTAKEY.png?size=40" alt="ROCKTAKEY" width="20" height="20" loading="lazy"></a>
+        
+      
+      <button type="button" class="contributors-more" style="display: none;"></button>
+    </p>
+    <script>
+    (function () {
+      // 編集者アイコンを画面幅に収まる人数だけ (最終編集日時が新しい順に) 1 行で表示し、
+      // 収まらない分は「+N」にまとめる。「+N」を押すと全員を表示する。
+      // JS が無効な環境では全員を折り返して表示する。
+      var rows = document.querySelectorAll('.contributors');
+      var row = rows[rows.length - 1];
+      var items = row.querySelectorAll('.contributor');
+      var more = row.querySelector('.contributors-more');
+      var expanded = false;
+
+      // 先頭から count 人を表示し、残りを「+N」にまとめたときに 1 行に収まるか
+      function fits(count) {
+        for (var i = 0; i < items.length; i++) { items[i].style.display = i < count ? '' : 'none'; }
+        more.textContent = '+' + (items.length - count);
+        more.title = '他 ' + (items.length - count) + ' 人を表示';
+        more.style.display = count < items.length ? '' : 'none';
+        return row.scrollWidth <= row.clientWidth;
+      }
+
+      function layout() {
+        if (expanded) { return; }
+        row.classList.add('is-collapsed');
+        if (fits(items.length)) { return; }
+        // 収まる最大の人数を二分探索する
+        var lo = 0, hi = items.length - 1;
+        while (lo < hi) {
+          var mid = Math.ceil((lo + hi) / 2);
+          if (fits(mid)) { lo = mid; } else { hi = mid - 1; }
+        }
+        fits(lo);
+      }
+
+      more.addEventListener('click', function () {
+        expanded = true;
+        row.classList.remove('is-collapsed');
+        more.style.display = 'none';
+        for (var i = 0; i < items.length; i++) { items[i].style.display = ''; }
+      });
+
+      var scheduled = false;
+      window.addEventListener('resize', function () {
+        if (scheduled) { return; }
+        scheduled = true;
+        window.requestAnimationFrame(function () { scheduled = false; layout(); });
+      });
+      // このスクリプトはドキュメントのパース中に実行されるため、この時点の
+      // clientWidth はページ全体のレイアウトが確定する前の値になる。
+      // レイアウト確定後 (DOMContentLoaded) と、画像の読み込みで
+      // スクロールバーが出て幅が変わる場合のため load でも測り直す。
+      layout();
+      document.addEventListener('DOMContentLoaded', layout);
+      window.addEventListener('load', layout);
     })();
     </script>
   
@@ -547,6 +644,11 @@
 <li>差分が関連項目・参照リンク・コード修飾だけのページは、<code>link</code>としてページ単位で数える</li>
 <li>それ以外の軽微な修正は、コミット全体で<code>link</code>1件として数える</li>
 <li>1ページあたりの変更が40行を超える修正は、規模の大きい修正として別に数える</li>
+</ul>
+</li>
+<li>ツール系の作業は、同一Pull Request内の複数のコミットを1行にまとめる<ul>
+<li>機能追加のPull Request内での調整や、その機能自体の不具合修正は、機能追加に含める</li>
+<li>別の人があとから直した不具合は、独立した作業として<code>tool/fixbug</code>で数える</li>
 </ul>
 </li>
 <li>共同コミット (Co-author) は全員に貢献ポイントがつくものとする<ul>
