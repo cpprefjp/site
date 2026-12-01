@@ -116,7 +116,7 @@ hello
 
 ### 処理系
 - [Clang](/implementation.md#clang): 3.9.1 [mark verified]
-- [GCC](/implementation.md#gcc): 7.1.0 [mark verified]
+- [GCC](/implementation.md#gcc): 7.1.0 [mark verified], 17 (C++26の戻り値型) [mark verified]
 - [Visual C++](/implementation.md#visual_cpp): ??
 
 

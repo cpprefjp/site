@@ -44,6 +44,9 @@ namespace std {
 
 int add(int a, int b) { return a + b; }
 
+template <class F, class Tuple>
+concept has_apply_result = requires { typename std::apply_result_t<F, Tuple>; };
+
 int main()
 {
   using args_t = std::tuple<int, int>;
@@ -56,9 +59,8 @@ int main()
 
   // 呼び出し不可能な場合、apply_result にはメンバ型 type がない
   // （SFINAEフレンドリー）
-  static_assert(!requires {
-    typename std::apply_result_t<decltype(&add), std::tuple<std::string>>;
-  });
+  static_assert(has_apply_result<decltype(&add), args_t>);
+  static_assert(!has_apply_result<decltype(&add), std::tuple<std::string>>);
 }
 ```
 * std::apply_result_t[color ff0000]
@@ -73,7 +75,7 @@ int main()
 
 ### 処理系
 - [Clang](/implementation.md#clang): 22 [mark noimpl]
-- [GCC](/implementation.md#gcc): 15 [mark noimpl]
+- [GCC](/implementation.md#gcc): 17 [mark verified]
 - [Visual C++](/implementation.md#visual_cpp): 2026 Update 2 [mark noimpl]
 
 
