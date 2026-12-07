@@ -126,10 +126,10 @@ ToDo
 ## 参照
 
 - [C++er は“合法”だとか“違法”だとか言いたくて仕方がないけれど、結局どういう意味? それより適合・適格・○○動作・○○規則・診断不要いろいろの関係が謎 - Qiita](https://qiita.com/akinomyoga/items/592e5a3b8438a0c8556b)
-- [処理系定義の動作](http://www.c-lang.org/detail/implementation_defined_behavior.html) - C言語の処理系定義の動作の一覧
-- [未定義の動作](http://www.c-lang.org/detail/undefined_behavior.html) - C言語の未定義の動作の一覧
-- [未規定の動作](http://www.c-lang.org/detail/unspecified_behavior.html) - C言語の未規定の動作の一覧
-- [文化圏固有動作](http://www.c-lang.org/detail/locale_specific_behavior.html) - C言語の文化圏固有動作の一覧
+- [処理系定義の動作](https://web.archive.org/web/20260124212215/http://www.c-lang.org/detail/implementation_defined_behavior.html) - C言語の処理系定義の動作の一覧
+- [未定義の動作](https://web.archive.org/web/20260209233601/http://www.c-lang.org/detail/undefined_behavior.html) - C言語の未定義の動作の一覧
+- [未規定の動作](https://web.archive.org/web/20260224153024/http://www.c-lang.org/detail/unspecified_behavior.html) - C言語の未規定の動作の一覧
+- [文化圏固有動作](https://web.archive.org/web/20251002070142/http://www.c-lang.org/detail/locale_specific_behavior.html) - C言語の文化圏固有動作の一覧
 - [本の虫: Old New Thing: 未定義動作はタイムトラベルを引き起こす（他にもいろいろあるけど、タイムトラベルが一番ぶっ飛んでる）](https://cpplover.blogspot.jp/2014/06/old-new-thing.html)
 - [MSC15-C. 未定義の動作に依存しない](https://www.jpcert.or.jp/sc-rules/c-msc15-c.html)
 
