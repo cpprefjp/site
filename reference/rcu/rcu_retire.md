@@ -87,19 +87,30 @@ int main()
   data.store(newdata);
 
   // 共有データへ並行アクセス
-  std::jthread jt{[] {
-    for (int i = 0; i < 3; i++) {
-      reader();
-    }
-  }};
-  updater();
+  {
+    std::jthread jt{[] {
+      for (int i = 0; i < 3; i++) {
+        reader();
+      }
+    }};
+    updater();
+  } // jtのデストラクタでスレッドの終了を待機する
+
+  // 最後に残ったデータも回収する
+  // (回収し忘れるとリークするので注意)
+  std::rcu_retire(data.load());
+
+  // 回収処理の完了を待機する
+  std::rcu_barrier();
 }
 ```
 * std::rcu_retire[color ff0000]
 * std::rcu_default_domain[link rcu_default_domain.md]
+* std::rcu_barrier[link rcu_barrier.md]
 * std::scoped_lock[link /reference/mutex/scoped_lock.md]
 * exchange[link /reference/atomic/atomic/exchange.md]
 * store[link /reference/atomic/atomic/store.md]
+* data.load()[link /reference/atomic/atomic/load.md]
 
 ### 出力例
 ```
@@ -113,9 +124,12 @@ int main()
 - C++26
 
 ### 処理系
-- [Clang](/implementation.md#clang): ??
+- [Clang](/implementation.md#clang): 24 (`-fexperimental-library`オプション指定) [mark verified]
 - [GCC](/implementation.md#gcc): ??
 - [Visual C++](/implementation.md#visual_cpp): ??
+
+### 備考
+- libc++では実験的機能として提供されており、使用するには`-fexperimental-library`オプションの指定が必要となる。
 
 
 ## 関連項目

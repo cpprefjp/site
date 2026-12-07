@@ -23,9 +23,12 @@ protected:
 - C++26
 
 ### 処理系
-- [Clang](/implementation.md#clang): ??
+- [Clang](/implementation.md#clang): 24 (`-fexperimental-library`オプション指定) [mark verified]
 - [GCC](/implementation.md#gcc): ??
 - [Visual C++](/implementation.md#visual_cpp): ??
+
+### 備考
+- libc++では実験的機能として提供されており、使用するには`-fexperimental-library`オプションの指定が必要となる。
 
 
 ## 参照
