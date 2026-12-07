@@ -149,9 +149,21 @@ int main() {
 - C++23
 
 ### 処理系
-- [Clang](/implementation.md#clang): 16.0 [mark verified]
+- [Clang](/implementation.md#clang): 24 [mark verified]
 - [GCC](/implementation.md#gcc): 13.2 [mark verified]
 - [Visual C++](/implementation.md#visual_cpp): 2022 Update 7 [mark verified]
 
 ## 参照
 - [N4950 26 Ranges library](https://timsong-cpp.github.io/cppwp/n4950/ranges)
+- [P2540R1 Empty Product for certain Views](https://open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2540r1.html)
+    - C++23で、Rangeをひとつも指定しない場合の直積が、空の[`tuple`](/reference/tuple/tuple.md)を1要素だけもつRangeとなるよう規定された
+- [P2374R4 `views::cartesian_product`](https://open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2374r4.html)
+    - C++23で、`cartesian_product_view`が追加された
+- [LWG Issue 3761. `cartesian_product_view::iterator::operator-` should pass by reference](https://cplusplus.github.io/LWG/issue3761)
+    - C++23で、`iterator`の`operator-`が`iterator`をconst参照で受け取るよう修正され、コピー不可なイテレータに対しても[`default_sentinel`](/reference/iterator/default_sentinel_t.md)との差を求められるようになった
+- [LWG Issue 3801. `cartesian_product_view::iterator::distance-from` ignores the size of last underlying range](https://cplusplus.github.io/LWG/issue3801)
+    - C++23で、説明専用の*scaled-size*の定義が修正され、最後の元Rangeの要素数が無視される問題が解消された
+- [LWG Issue 3820. `cartesian_product_view::iterator::prev` is not quite right](https://cplusplus.github.io/LWG/issue3820)
+    - C++23で、`iterator`の説明専用メンバ関数*prev*が修正され、先頭のRangeが[`common_range`](common_range.md)ではない場合に不適格となる問題が解消された
+- [LWG Issue 3849. `cartesian_product_view::iterator`'s default constructor is overconstrained](https://cplusplus.github.io/LWG/issue3849)
+    - C++23で、`iterator`のデフォルトコンストラクタの制約が削除され、先頭のRangeが[`forward_range`](forward_range.md)ではない場合もデフォルト構築できるようになった

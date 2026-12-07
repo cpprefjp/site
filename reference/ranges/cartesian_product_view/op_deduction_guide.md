@@ -50,6 +50,6 @@ int main() {
 - C++23
 
 ### 処理系
-- [Clang](/implementation.md#clang): 16.0 [mark verified]
+- [Clang](/implementation.md#clang): 24 [mark verified]
 - [GCC](/implementation.md#gcc): 13.2 [mark verified]
 - [Visual C++](/implementation.md#visual_cpp): 2022 Update 7 [mark verified]
