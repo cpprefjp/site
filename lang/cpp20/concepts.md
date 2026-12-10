@@ -405,6 +405,12 @@ int main() {
 
 - コンセプトはインスタンス化されない。コンセプトを明示的にインスタンス化、明示的に特殊化、部分的に特殊化した場合、プログラムは不適格となる
 
+- [CWG 2428](https://cplusplus.github.io/CWG/issues/2428.html)が適用された環境では、コンセプトに[`[[deprecated]]`属性](/lang/cpp14/deprecated_attr.md)を付加できる
+    ```cpp
+    template <class T>
+    concept OldConcept [[deprecated]] = true;
+    ```
+
 
 ### requires式
 - 「requires式 (Requires expressions)」は、「型`T`がメンバ関数`f()`を持っていなければならない」「型`T`がメンバ型`value_type`を持っていなければならない」といったテンプレートパラメータの型がもつプロパティを検査し、要件を定義するための機能である
@@ -988,3 +994,4 @@ C++14の策定において、コンセプトの複雑さを回避して必要最
 - [P1616R1 Using unconstrained template template parameters with constrained templates](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p1616r1.html)
 - [C++ Concepts - complete overview (Jakub Cislo)](http://programowaniezpasja.pl/wp-content/uploads/2019/05/Cpp_Concepts_-_complete_overview_-_Jakub_Cislo.pdf)
 - [Multiple destructors with C++ concepts - Sandor Dargo's Blog](https://www.sandordargo.com/blog/2021/06/16/multiple-destructors-with-cpp-concepts)
+- [CWG Issue 2428. Deprecating a concept](https://cplusplus.github.io/CWG/issues/2428.html)
