@@ -131,6 +131,8 @@ prog.cc:45:3: warning: 'class_templ<int>' is deprecated: don't use class_templ<i
 
 ## <a id="relative-page" href="#relative-page">関連項目</a>
 - [C++11 属性構文](/lang/cpp11/attributes.md)
+- [C++17 名前空間と列挙子への属性付加を許可](/lang/cpp17/attributes_for_namespaces_and_enumerators.md)
+- [C++20 コンセプト](/lang/cpp20/concepts.md)
 - [C++23 ラムダ式に対する属性](/lang/cpp23/attributes_on_lambda_expressions.md)
 - [C++26 コンパイル時にのみ使用される文字列の扱いを明確化](/lang/cpp26/unevaluated_strings.md)
 
