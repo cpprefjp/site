@@ -28,6 +28,7 @@
 * 関数の宣言
 * 列挙型の宣言
 * 列挙子
+* goto文のラベル (CWG 2733)
 
 ### クラス宣言での指定
 クラス宣言では、`class`／`struct`キーワードとクラス名の間に`[[maybe_unused]]`属性を指定する。
@@ -79,6 +80,15 @@ enum class [[maybe_unused]] E {
 };
 ```
 
+### goto文のラベルでの指定
+[CWG 2733](https://cplusplus.github.io/CWG/issues/2733.html)が適用された環境では、goto文のラベルに対して指定できる。
+
+goto文のラベルでは、先頭に`[[maybe_unused]]`属性を指定する。
+
+```cpp
+[[maybe_unused]] label:
+```
+
 
 ## 例
 ```cpp example
@@ -127,3 +137,4 @@ P0068R0では`[[unused]]`という名前で提案されたが、いわゆる自�
 ## 参照
 - [P0068R0 Proposal of &#91;&#91;unused&#93;&#93;, &#91;&#91;nodiscard&#93;&#93; and &#91;&#91;fallthrough&#93;&#93; attributes.](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0068r0.pdf)
 - [P0212R1 Wording for [[maybe_unused]] attribute.](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0212r1.pdf)
+- [CWG Issue 2733. Applying `[[maybe_unused]]` to a label](https://cplusplus.github.io/CWG/issues/2733.html)
