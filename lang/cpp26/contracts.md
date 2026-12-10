@@ -119,15 +119,18 @@ int return_negative(int value)
 
 `contract_assert`は、関数の本体内で使用される。
 
-また、これらの全ては、`[[ likely ]]`や`[[ unlikely ]]`、 `[[ maybe_unused ]]`属性を使用することができる。
+また、これらの全ては、契約アサーションに対する属性を付加できる。
+ただし、C++26時点で指定できる標準属性はない。
 ```cpp
 int return_negative(int value)
-  pre [[likely]] (value >= 0)
-  post (r [[maybe_unused]] : r <= 0)
-  {
+    pre [[]] (value >= 0)
+    post [[]] (r: r <= 0)
+{
+    contract_assert [[]] (value >= 0);
     return -value;
-  }
+}
 ```
+
 ### 構文上の制約
 契約プログラミングには、いくつかの構文上の制約がある。
 
