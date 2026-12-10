@@ -34,6 +34,18 @@ std::meta::info const* p = &r;            // コンパイルエラー！即時�
 constexpr std::meta::info const* q = &r;  // OK
 ```
 
+consteval-only値の規則は`consteval`関数（即時関数）にも適用されるため、リフレクションを使用しないコードにも影響がある。従来は即時関数のアドレスを即時関数文脈の外で取得できなかったが、`constexpr`変数やテンプレートパラメータオブジェクトであれば保持できるようになった。
+
+```cpp
+consteval int plus1(int x) { return x + 1; }
+template <auto V> struct C {};
+
+auto a = plus1;            // コンパイルエラー！即時関数を指すポインタを保持するオブジェクトは、
+                           // constexpr変数でなければならない
+constexpr auto b = plus1;  // OK（consteval-only型の規則では不適格だった）
+auto c = C<plus1>();       // OK: テンプレートパラメータオブジェクトも即時オブジェクトになれる
+```
+
 また、リフレクションを保持しうるだけの型が排除されなくなるため、[`std::variant`](/reference/variant/variant.md)`<std::meta::info, int>`に`int`を入れて実行時に使う、[`std::vector`](/reference/vector/vector.md)`<std::meta::info>`を定数評価中に使う、といったコードも適格となる。
 
 この変更は、C++26のリフレクションの設計に対する修正として提案され、C++29のワーキングドラフトへ適用された。
@@ -49,6 +61,7 @@ constexpr std::meta::info const* q = &r;  // OK
     - 定数式のコア定数式としての評価中に生存期間が開始・終了するオブジェクト
 - 即時オブジェクトを宣言または参照する変数をodr使用する式は、即時関数文脈になければならない（翻訳単位をまたぐ場合など、診断が要求されない場合がある）
 - 定数式のエスカレーション（即時エスカレーション式）の規則が、consteval-only型ではなくconsteval-only値と即時オブジェクトにもとづいて定義し直される
+- 即時関数を指すポインタ・メンバポインタの取得を即時関数文脈の内部に限定していた規則は削除され、consteval-only値と即時オブジェクトの規則へ統合された
 - consteval-only型の規則は削除され、予定されていた型特性`std::is_consteval_only`／[`std::meta::is_consteval_only_type()`](/reference/meta.md)も削除された
 - 機能テストマクロ`__cpp_consteval`の値が`202606L`に更新される
 
