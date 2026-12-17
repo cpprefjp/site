@@ -341,6 +341,9 @@
 | P4143R0: [定数評価の開始・終了タイミングを明確化](/lang/cpp26/constant_evaluation_when.md.nolink) | 定数評価がどのタイミングで開始・終了するかを明確化し、constexprコンテキストの規則を整える | | | | |
 | P4149R1: [SFINAEが適用される「直接文脈」を定義](/lang/cpp26/define_immediate_context.md) | テンプレートの置換失敗がエラーにならない範囲を「直接文脈」として正式に定義し、デフォルト引数・`noexcept`指定・契約指定子の中での置換失敗がコンパイルエラーとなることを明確化する | | | | |
 | P3769R1: [配置newの解放処理を明確化](/lang/cpp26/clarifying_placement_new_deallocation.md) | 配置`new`で確保したメモリの解放処理の取り扱いに関するルールを明確化する | 17 | | | |
+| P4466R2: [同じ名前空間スコープのusing宣言を通したリフレクションを許可](/lang/cpp26/selectively_transparent_using-declarators.md.nolink) | using宣言が自身の名前空間スコープの宣言を導入している場合に限り、その名前へのリフレクション`^^`を許可する | 17 | | | |
+| P4451R2: [契約アサーションに`enforced`ラベルを指定できるようにする](/lang/cpp26/contracts.md) | `pre<std::contracts::controls::enforced>(x > 0)`のようにラベルを指定して、評価セマンティクスを終了セマンティクスに限定する | 17 | | | |
+| P3861R1: [標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md.nolink) | 構造的型の分類に「ライブラリ節が構造的型として指定したクラス型」を追加する | 17 | 24 (partial): コンパイラ側の`[[gnu::structural_type]]`属性のみ。libc++の型は未指定 | | |
 
 
 各処理系のC++26実装状況ページ：
@@ -377,6 +380,9 @@
 | P2414R12: [アトミック操作とvolatileアクセスでの無効なポインタ値の扱いを規定](/lang/cpp29/pointer_lifetime-end_zap_proposed_solutions.md) | アトミックポインタの操作やvolatileアクセスの結果が無効なポインタ値となる場合、整数への往復変換を経た有効なポインタ値になると規定する。解放と並行してポインタを扱うロックフリーアルゴリズムを定義された動作にする | | | | |
 | P3670R4: [テンプレートテンプレートパラメータのパックへのインデックスアクセスを許可](/lang/cpp29/pack_indexing_for_template_names.md) | テンプレートテンプレートパラメータのパックに`TT...[N]`形式でインデックスアクセスできるようにする | | 24 | | |
 | P3540R3: [`#embed`に`offset`パラメータを追加](/lang/cpp29/embed_offset_parameter.md) | `#embed`のパラメータとして、リソースの先頭から指定した要素数を読み飛ばす`offset`を追加する | 17 | | | |
+| P0085R5: [8進数リテラルに`0o`接頭辞を追加](/lang/cpp29/octal_literals_with_0o_prefix.md.nolink) | `0o14`のように接頭辞`0o`・`0O`で8進数リテラルを書けるようにし、従来の`0`で始まる8進数リテラルを非推奨とする | 17 | | | |
+| P2952R5: [default定義する演算子関数で戻り値型のプレースホルダを許可](/lang/cpp29/deduced_return_types_for_defaulted_operator_functions.md.nolink) | 推論結果が本来の戻り値型と一致する場合に限り、`= default`で定義する演算子関数に`auto`・`auto&`などのプレースホルダ型を書けるようにする | | | | |
+| P3568R4: [ラベルを指定する`break`文・`continue`文を追加](/lang/cpp29/break_label_and_continue_label.md.nolink) | `break ラベル;`・`continue ラベル;`で入れ子になったループや`switch`文の外側へ一度に抜けられるようにする | 17 | | | |
 
 
 [gcc]: ./implementation.md#gcc

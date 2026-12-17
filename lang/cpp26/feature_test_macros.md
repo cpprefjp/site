@@ -18,7 +18,7 @@
 |`__cpp_constexpr`|`202406L`|[定数式での`void*`からポインタ型へのキャストを許可](/lang/cpp26/constexpr_cast_from_voidptr.md)<br/>[`constexpr`配置`new`](/lang/cpp26/constexpr_placement_new.md)|
 |`__cpp_constexpr_exceptions`|`202411L`|[定数評価での例外送出を許可](/lang/cpp26/allowing_exception_throwing_in_constant-evaluation.md)|
 |`__cpp_constexpr_virtual_inheritance`|`202506L`|`constexpr`仮想継承を許可|
-|`__cpp_contracts`|`202502L`|[契約プログラミングをサポートする](/lang/cpp26/contracts.md)|
+|`__cpp_contracts`|`202611L`|[契約プログラミングをサポートする](/lang/cpp26/contracts.md) (`202502L`)。契約アサーションに`std::contracts::controls::enforced`ラベルを指定して、評価セマンティクスを終了セマンティクス (`enforce`、`quick_enforce`) に限定できるようにする (`202611L`)|
 |`__cpp_deleted_function`|`202403L`|[関数宣言を削除する理由を指定できるようにする](/lang/cpp26/delete_reason.md)|
 |`__cpp_expansion_statements`|`202506L`|[コンパイル時のタプルやリストを展開処理する`template for`文](/lang/cpp26/expansion_statements.md)|
 |`__cpp_impl_reflection`|`202506L`|[静的リフレクション](/lang/cpp26/reflection.md)|
@@ -72,7 +72,7 @@
 |`__cpp_lib_constexpr_unordered_map`|`202502L`|[`std::unordered_map`](/reference/unordered_map/unordered_map.md) / [`std::unordered_multimap`](/reference/unordered_map/unordered_multimap.md)を`constexpr`対応|[`<unordered_map>`](/reference/unordered_map.md)|
 |`__cpp_lib_constexpr_unordered_set`|`202502L`|[`std::unordered_set`](/reference/unordered_set/unordered_set.md) / [`std::unordered_multiset`](/reference/unordered_set/unordered_multiset.md)を`constexpr`対応|[`<unordered_set>`](/reference/unordered_set.md)|
 |`__cpp_lib_constrained_equality`|`202411L`|[`std::reference_wrapper`](/reference/functional/reference_wrapper.md)に、比較演算子[`==`](/reference/functional/reference_wrapper/op_equal.md)と[`<=>`](/reference/functional/reference_wrapper/op_compare_3way.md)を追加|[`<utility>`](/reference/utility.md), [`<tuple>`](/reference/tuple.md), [`<optional>`](/reference/optional.md), [`<variant>`](/reference/variant.md), [`<expected>`](/reference/expected.md)|
-|`__cpp_lib_contracts`|`202502L`|[契約プログラミングをサポートする](/lang/cpp26/contracts.md)|[`<contracts>`](/reference/contracts.md)|
+|`__cpp_lib_contracts`|`202611L`|[契約プログラミングをサポートする](/lang/cpp26/contracts.md) (`202502L`)。[`<contracts>`](/reference/contracts.md)に、契約アサーションの評価セマンティクスを終了セマンティクスに限定する`std::contracts::controls::enforced`を追加 (`202611L`)|[`<contracts>`](/reference/contracts.md)|
 |`__cpp_lib_copyable_function`|`202306L`|[`<functional>`](/reference/functional.md)に[`std::copyable_function`](/reference/functional/copyable_function.md)を追加|[`<functional>`](/reference/functional.md)|
 |`__cpp_lib_counting_scope`|`202506L`|[`<execution>`](/reference/execution.md)に[`std::execution::spawn`](/reference/execution/execution/spawn.md)、[`std::execution::scope_token`](/reference/execution/execution/scope_token.md)などを追加|[`<execution>`](/reference/execution.md)|
 |`__cpp_lib_debugging`|`202403L`|デバッグサポートのライブラリとして[`<debugging>`](/reference/debugging.md)を追加|[`<debugging>`](/reference/debugging.md)|
@@ -224,3 +224,5 @@
     - フリースタンディング処理系向けの機能テストマクロ（`__cpp_lib_freestanding_*`）と、実装定義拡張の扱いが規定された
 - [P3450R1 Extend `std::is_within_lifetime`](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3450r1.html)
     - C++26で`__cpp_lib_is_within_lifetime`が`202603L`に更新された
+- [P4451R2 Early Adoption of an Always-Enforced Label](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4451r2.pdf)
+    - C++26で、契約アサーションの評価セマンティクスを終了セマンティクスに限定する`std::contracts::controls::enforced`ラベルが追加され、`__cpp_contracts`と`__cpp_lib_contracts`が`202611L`に更新された

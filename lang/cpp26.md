@@ -43,6 +43,7 @@ C++26とは、2026年中に改訂される予定の、C++バージョンの通�
 |----------|------|
 | [関数宣言を削除する理由を指定できるようにする](/lang/cpp26/delete_reason.md) | `f() = delete("reason");` |
 | [契約プログラミングをサポートする](/lang/cpp26/contracts.md) | 関数の事前条件、事後条件、不変条件を記述できるようにする |
+| [契約アサーションに`enforced`ラベルを指定できるようにする](/lang/cpp26/contracts.md) | `pre<std::contracts::controls::enforced>(x > 0)`のようにラベルを指定して、その契約アサーションの評価セマンティクスを終了セマンティクス (`enforce`、`quick_enforce`) に限定する |
 
 
 ### クラス
@@ -73,6 +74,7 @@ C++26とは、2026年中に改訂される予定の、C++バージョンの通�
 | [可変引数テンプレートの半順序を再検討する](/lang/cpp26/reconsider_partial_ordering_of_variadic_templates.md) | 可変引数テンプレートの部分特殊化の半順序ルールを再検討して、より一貫したルールにする |
 | [テンプレートテンプレートパラメータに対するクラステンプレートパラメータ引数推論](/lang/cpp26/class_template_argument_deduction_for_type_template_template_parameters.md) | テンプレートテンプレートパラメータからクラステンプレート引数を推論できるようにクラステンプレートのテンプレート引数推論を拡張する |
 | [SFINAEが適用される「直接文脈」を定義](/lang/cpp26/define_immediate_context.md) | テンプレートの置換失敗がエラーにならない範囲を「直接文脈」として正式に定義し、デフォルト引数・`noexcept`指定・契約指定子の中での置換失敗がコンパイルエラーとなることを明確化する |
+| [標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md.nolink) | [構造的型](/lang/cpp20/class_types_in_non-type_template_parameters.md)の分類に「ライブラリ節が構造的型として指定したクラス型」を追加し、メンバ変数が公開されていない標準ライブラリの型も定数テンプレートパラメータとして使えるようにする |
 
 
 ### 定数式
@@ -80,6 +82,7 @@ C++26とは、2026年中に改訂される予定の、C++バージョンの通�
 | 言語機能 | 説明 |
 |----------|------|
 | [静的リフレクション](/lang/cpp26/reflection.md) | リフレクション演算子`^^`と`std::meta::info`型によりコンパイル時にさまざまな情報を取得できる |
+| [同じ名前空間スコープのusing宣言を通したリフレクションを許可](/lang/cpp26/selectively_transparent_using-declarators.md.nolink) | `namespace N { using N::f; }`のように、using宣言が自身の名前空間スコープの宣言を導入している場合に限り、`^^N::f`のリフレクションを許可する。間にインライン名前空間・無名名前空間を挟む場合も含む |
 | [コンパイル時のタプルやリストを展開処理する`template for`文](/lang/cpp26/expansion_statements.md) | タプル・構造体・Range・パラメータパックなどの各要素に対してコンパイル時に文を展開する`template for`文を追加 |
 | [定数式での`void*`からポインタ型へのキャストを許可](/lang/cpp26/constexpr_cast_from_voidptr.md) | 型消去のために`void*`からポインタ型へのキャストを許可する |
 | [`static_assert`の診断メッセージにユーザーが生成した文字列の指定を許可](/lang/cpp26/user-generated_static_assert_messages.md) | `constexpr`な`S.size()`と`S.data()`メンバ関数をもつオブジェクトをコンパイル時文字列として指定できるようにする |
@@ -145,6 +148,12 @@ C++26とは、2026年中に改訂される予定の、C++バージョンの通�
 
 ### 全体
 - 標準ライブラリに付加された、戻り値を無視した際に警告を出力する[`[[nodiscard]]`属性](/lang/cpp17/nodiscard.md)を削除
+- 以下の型を[構造的型](/lang/cpp20/class_types_in_non-type_template_parameters.md)として指定し、定数テンプレートパラメータとして使用できるようにした
+    - [`std::basic_string_view`](/reference/string_view/basic_string_view.md)
+    - [`std::span`](/reference/span/span.md)
+    - [`std::tuple`](/reference/tuple/tuple.md)
+    - [`std::optional`](/reference/optional/optional.md)
+    - [`std::variant`](/reference/variant/variant.md)
 
 
 ### コンテナ

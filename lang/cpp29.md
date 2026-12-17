@@ -24,6 +24,7 @@ C++29とは、2029年中に改訂される予定の、C++バージョンの通�
 | 言語機能 | 説明 |
 |----------|------|
 | [コルーチンのpromise型で`return_value`と`return_void`の両方の宣言を許可](/lang/cpp29/return_value_and_return_void_are_not_mutually_exclusive.md) | 1つのコルーチン内に、値をともなう`co_return`文とともなわない`co_return`文を混在させられるようにする |
+| [ラベルを指定する`break`文・`continue`文を追加](/lang/cpp29/break_label_and_continue_label.md.nolink) | `break ラベル;`・`continue ラベル;`と書いて、入れ子になったループや`switch`文の外側へ一度に抜けられるようにする。あわせてラベルを書ける位置の制限を緩和する |
 
 
 ### 関数
@@ -39,6 +40,7 @@ C++29とは、2029年中に改訂される予定の、C++バージョンの通�
 |----------|------|
 | [基底クラスのメンバ変数に対する指示付き初期化を許可](/lang/cpp29/designated-initializers_for_base_classes.md) | `B{.a=1, .b=2}`のように、集成体の指示付き初期化で基底クラスのメンバ変数を直接指定できるようにする。基底クラス部分を初期化する指示なし初期化子との混在も許可する |
 | [後置インクリメント・デクリメント演算のdefault定義](/lang/cpp29/defaulting_postfix_increment_and_decrement_operations.md) | 後置`++`／`--`を`= default`で定義（前置版から自動生成）できるようにする |
+| [default定義する演算子関数で戻り値型のプレースホルダを許可](/lang/cpp29/deduced_return_types_for_defaulted_operator_functions.md.nolink) | `auto& operator=(const A&) = default;`のように、推論結果が本来の戻り値型と一致する場合に限り、`= default`で定義する演算子関数に`auto`・`auto&`などのプレースホルダ型を書けるようにする |
 | [default定義できる代入演算子のシグネチャを制限](/lang/cpp29/adding_restrictions_to_defaulted_assignment_operator_functions.md) | `A& operator=(const A&) && = default`のような右辺値修飾やCV修飾された代入演算子のdefault定義を不適格とする。これらの代入演算子を自分で定義することは引き続きできる |
 | [仮想関数への事前条件・事後条件の指定を許可](/lang/cpp29/contracts_for_virtual_functions.md) | C++26で不適格とされていた、仮想関数への事前条件`pre`・事後条件`post`の指定を許可する。仮想関数呼び出しでは、静的に選択された関数と実際に呼び出される関数の両方のアサーションが評価される |
 
@@ -81,6 +83,7 @@ C++29とは、2029年中に改訂される予定の、C++バージョンの通�
 | 言語機能 | 説明 |
 |----------|------|
 | [数学互換記法の文字を識別子として許可](/lang/cpp29/adjust_identifier_following_new_Unicode_recommendations.md) | Unicodeの新しい勧告に従い、`∇f`や`x²`のような数学記法の文字（ID_Compat_Math_Start／Continueプロパティを持つ文字）を識別子に使用できるようにする |
+| [8進数リテラルに`0o`接頭辞を追加](/lang/cpp29/octal_literals_with_0o_prefix.md.nolink) | `0o14`のように接頭辞`0o`・`0O`で8進数リテラルを書けるようにする。従来の`0`で始まる8進数リテラルは、10進数と誤読されやすいため非推奨とする（`0`そのものを除く） |
 
 
 
@@ -105,6 +108,14 @@ C++29とは、2029年中に改訂される予定の、C++バージョンの通�
 - [`std::map`](/reference/map/map.md) / [`std::unordered_map`](/reference/unordered_map/unordered_map.md) / [`std::flat_map`](/reference/flat_map/flat_map.md)クラスに、[`std::optional`](/reference/optional/optional.md)`<要素への参照>`を返す検索メンバ関数[`lookup()`](/reference/map/map/lookup.md)を追加
 - [`std::ranges::view_interface`](/reference/ranges/view_interface.md)クラスに、境界チェック付きでランダムアクセスをするメンバ関数[`at()`](/reference/ranges/view_interface/at.md)を追加
 - [`std::mdspan`](/reference/mdspan/mdspan.md)クラス向けのアルゴリズムとして[`std::copy()`](/reference/mdspan/copy.md)と[`std::fill()`](/reference/mdspan/fill.md)を追加
+- Rangeを型消去して保持する[`std::ranges::any_view`](/reference/ranges/any_view.md.nolink)クラスを追加
+- Rangeから開始位置と終了位置を指定して部分Rangeを取り出す[`std::views::slice`](/reference/ranges/slice_view.md.nolink)アダプタを追加
+
+### ユーティリティ
+- [`std::optional`](/reference/optional/optional.md)クラスに、値を保持していればその値へのポインタ、保持していなければヌルポインタを返す[`get_ptr()`](/reference/optional/optional/get_ptr.md.nolink)メンバ関数を追加
+
+### 数値
+- [`<numeric>`](/reference/numeric.md)に、キャリーなし乗算（GF(2)上の多項式乗算）を行う[`std::clmul()`](/reference/numeric/clmul.md.nolink)関数と[`std::widening_clmul()`](/reference/numeric/widening_clmul.md.nolink)関数、その結果を上位ビットと下位ビットの組で表す[`std::wide_result`](/reference/numeric/wide_result.md.nolink)クラスを追加
 
 ### メモリ
 - [`<memory>`](/reference/memory.md)ヘッダに、ポインタのタグ付けを行う[`std::pointer_tag_pair`](/reference/memory/pointer_tag_pair.md)クラスとその関連機能を追加
@@ -123,6 +134,7 @@ C++29とは、2029年中に改訂される予定の、C++バージョンの通�
     - 下位ビットを指定したマスクが立っている位置へ展開する[`std::simd::bit_expand()`](/reference/simd/bit_expand.md)関数
     - 未定義動作にならないビットシフト[`std::simd::shl()`](/reference/simd/shl.md)関数と[`std::simd::shr()`](/reference/simd/shr.md)関数
 - [`<hazard_pointer>`](/reference/hazard_pointer.md)に、複数のハザードポインタをまとめて構築・破棄する[`std::make_hazard_pointer_batch()`](/reference/hazard_pointer/make_hazard_pointer_batch.md)関数と[`std::clear_hazard_pointer_batch()`](/reference/hazard_pointer/clear_hazard_pointer_batch.md)関数を追加
+- [`<hazard_pointer>`](/reference/hazard_pointer.md)に、回収を待ち合わせるための[`std::hazard_pointer_cohort`](/reference/hazard_pointer/hazard_pointer_cohort.md.nolink)クラスと、保護されていないオブジェクトの回収を試みる[`std::hazard_pointer_try_reclamation()`](/reference/hazard_pointer/hazard_pointer_try_reclamation.md.nolink)関数を追加。あわせて[`std::hazard_pointer_obj_base`](/reference/hazard_pointer/hazard_pointer_obj_base.md)クラスに、回収予約先のコホートを指定する[`retire_to_cohort()`](/reference/hazard_pointer/hazard_pointer_obj_base/retire_to_cohort.md.nolink)メンバ関数を追加
 
 ### 非推奨化
 - [`<iostream>`](/reference/iostream.md)において、`signed char` / `unsigned char`の入出力を非推奨化。[`std::int8_t`](/reference/cstdint/int8_t.md) / [`std::uint8_t`](/reference/cstdint/uint8_t.md)の別名として扱われるこれらの型の入出力で、整数型であることを期待して予期せぬ結果を招く可能性があった

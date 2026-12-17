@@ -17,7 +17,7 @@
 |----------|----|------|
 |`__cpp_concepts`|`202606L`|[requires式の複合要件で条件付き`noexcept`指定を許可](conditional_noexcept_specifiers_in_compound_requirements.md)|
 |`__cpp_consteval`|`202606L`|[consteval-only型の規則をconsteval-only値の規則へ置き換え](consteval-only_values.md)|
-|`__cpp_contracts`|`202606L`|[仮想関数への事前条件・事後条件の指定を許可](contracts_for_virtual_functions.md)|
+|`__cpp_contracts`|`202612L`|[仮想関数への事前条件・事後条件の指定を許可](contracts_for_virtual_functions.md)|
 |`__cpp_impl_coroutine`|`202606L`|[コルーチンのpromise型で`return_value`と`return_void`の両方の宣言を許可](return_value_and_return_void_are_not_mutually_exclusive.md)|
 |`__cpp_designated_initializers`|`202606L`|[基底クラスのメンバ変数に対する指示付き初期化を許可](designated-initializers_for_base_classes.md)|
 |`__cpp_named_character_escapes`|`202606L`|[名前付きユニバーサルキャラクタ名で使用できる別名を拡張](more_named_universal_character_escapes.md)|
@@ -58,7 +58,8 @@
 - [P3733R1 More named universal character escapes](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2025/p3733r1.html)
     - C++29で`__cpp_named_character_escapes`が`202606L`に更新された
 - [P3097R3 Contracts for C++: Virtual functions](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3097r3.pdf)
-    - C++29で`__cpp_contracts`が`202606L`に更新された
+    - C++29で`__cpp_contracts`が`202612L`に更新された
+    - この値は当初`202606L`とされたが、のちにC++26の`__cpp_contracts`が`202611L`へ更新されてC++26側の値のほうが大きくなってしまったため、それを上回る`202612L`へ振り直された（[N5071 Editors' Report](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/n5071.html)）
 - [P3822R2 Conditional noexcept specifiers in compound requirements](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3822r2.html)
     - C++29で`__cpp_concepts`が`202606L`に更新された
 - [P3670R4 Pack Indexing for Template Names](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3670r4.pdf)
