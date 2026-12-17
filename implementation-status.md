@@ -341,7 +341,7 @@
 | P4143R0: [定数評価の開始・終了タイミングを明確化](/lang/cpp26/constant_evaluation_when.md.nolink) | 定数評価がどのタイミングで開始・終了するかを明確化し、constexprコンテキストの規則を整える | | | | |
 | P4149R1: [SFINAEが適用される「直接文脈」を定義](/lang/cpp26/define_immediate_context.md) | テンプレートの置換失敗がエラーにならない範囲を「直接文脈」として正式に定義し、デフォルト引数・`noexcept`指定・契約指定子の中での置換失敗がコンパイルエラーとなることを明確化する | | | | |
 | P3769R1: [配置newの解放処理を明確化](/lang/cpp26/clarifying_placement_new_deallocation.md) | 配置`new`で確保したメモリの解放処理の取り扱いに関するルールを明確化する | 17 | | | |
-| P4466R2: [同じ名前空間スコープのusing宣言を通したリフレクションを許可](/lang/cpp26/selectively_transparent_using-declarators.md.nolink) | using宣言が自身の名前空間スコープの宣言を導入している場合に限り、その名前へのリフレクション`^^`を許可する | 17 | | | |
+| P4466R2: [同じ名前空間スコープのusing宣言を通したリフレクションを許可](/lang/cpp26/reflection.md) | using宣言が自身の名前空間スコープの宣言を導入している場合に限り、その名前へのリフレクション`^^`を許可する | 17 | | | |
 | P4451R2: [契約アサーションに`enforced`ラベルを指定できるようにする](/lang/cpp26/contracts.md) | ラベルを指定した契約アサーションは、コンパイルオプションで契約チェックを無効にした翻訳単位でもチェックされ、違反時にプログラムが終了する | 17 | | | |
 | P3861R1: [標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md.nolink) | 構造的型の分類に「ライブラリ節が構造的型として指定したクラス型」を追加する | 17 | 24 (partial): コンパイラ側の`[[gnu::structural_type]]`属性のみ。libc++の型は未指定 | | |
 

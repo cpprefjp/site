@@ -111,6 +111,72 @@ consteval {
 また、スプライスで関数のリフレクションを式に変換する場合、オーバーロード解決は行われず、そのリフレクションが表す特定の関数が直接使用される。
 
 
+### using宣言を通したリフレクション
+`using`宣言で導入された名前に`^^`を適用できるのは、その`using`宣言がそれ自身の名前空間スコープへ宣言を引き上げている場合に限られる。得られるリフレクションは、`using`宣言そのものではなく、それが指している本来の宣言を表す。
+
+```cpp
+namespace NS {
+  void f();
+  using NS::f;
+}
+
+constexpr std::meta::info r = ^^NS::f; // OK: rは void NS::f() を表す
+```
+
+正確には、*using-declarator* `U`が次の条件をすべて満たすとき、`U`はリフレクション透過 (*reflection-transparent*) であるという。`^^`の対象を名前探索した結果が*using-declarator*で置き換えられた宣言であった場合、その*using-declarator*はリフレクション透過でなければならず、そうでなければ不適格となる。
+
+- `U`が名前空間に関連付けられたスコープに属していること
+- `U`が指す宣言`D`のそれぞれについて、
+    - `U`のターゲットスコープが`D`のターゲットスコープと同じか、それを包含していること
+    - `U`の位置と`D`のターゲットスコープの間に介在するスコープがある場合、それらがすべてインライン名前空間または無名名前空間に関連付けられていること
+
+```cpp
+namespace NS {
+  enum class Enum1 { E1 };
+  using Enum1::E1;                    // リフレクション透過でない
+
+  inline namespace Inline {
+    void f();
+  }
+  inline namespace Sibling {
+    using Inline::f;                  // リフレクション透過でない
+  }
+  using Sibling::f;                   // リフレクション透過
+
+  void g();
+  using NS::g;                        // リフレクション透過
+
+  inline namespace Inline2 {
+    using NS::g;                      // リフレクション透過でない
+  }
+}
+
+constexpr auto R1 = ^^NS::f;          // OK
+constexpr auto R2 = ^^NS::g;          // OK
+
+constexpr auto R3 = ^^NS::E1;         // エラー: リフレクション透過でない
+constexpr auto R4 = ^^NS::Sibling::f; // エラー: リフレクション透過でない
+constexpr auto R5 = ^^NS::Inline2::g; // エラー: リフレクション透過でない
+```
+
+内側のインライン名前空間や無名名前空間にある宣言を外側の名前空間へ引き上げる`using`宣言はリフレクション透過になるが、その逆に外側の宣言を内側へ持ち込むものはならない。列挙子を`using`宣言で取り込む場合は、列挙型のスコープが名前空間ではないためリフレクション透過にならない。
+
+クラススコープの`using`宣言もリフレクション透過にならない。一方、名前探索の結果が*using-declarator*で置き換えられた宣言でなければ、基底クラスが関わっていても`^^`を適用できる。
+
+```cpp
+struct A { struct S {}; };
+struct B : A { using A::S; };
+constexpr std::meta::info r1 = ^^B::S;  // エラー: A::Sがusing宣言を通して見つかる
+
+struct C : virtual B { struct S {}; };
+struct D : virtual B, C {};
+D::S s;                                 // OK: C::Sを指す
+constexpr std::meta::info r2 = ^^D::S;  // OK: C::Sはusing宣言を通して見つかったものではない
+```
+
+この規則はC++26のDISに対するNBコメント (FI-067) への対応として、あとから緩和されたものである。当初は`using`宣言で導入された名前への`^^`をすべて不適格としていたが、libstdc++の`std`モジュールが`export namespace std { using std::basic_string; ... }`の形で標準ライブラリのエンティティを再エクスポートしているため、`#include`では適格なプログラムが`import std;`に変えると不適格になる問題があった。`using`宣言自体をリフレクションの対象とする「エンティティプロキシ」の導入は、C++29以降で再検討される。
+
+
 ## スプライス演算子`[: :]`
 スプライス演算子は、[`std::meta::info`](/reference/meta/info.md)型の値（リフレクション）を受け取り、それが表すプログラム要素（型、式、テンプレート、名前空間）に変換して挿入する。`[:`と`:]`の間には`std::meta::info`型に評価される式を記述する。
 
@@ -871,3 +937,5 @@ int main() {
     - リフレクションのメタ関数のエラー処理として`std::meta::exception`例外クラスを導入する。コンパイル時例外として動作する。
 - [P3598R0 CWG 3158 — `const`-ification of Splice Expressions](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3598r0.pdf)
     - 変数のリフレクションに対するスプライス式に対して、対応する*id-expression*と同様の文脈依存な型調整（`const`化など）を適用するよう仕様を修正する。
+- [P4466R2 Selectively transparent `using-declarator`s (response to FI-067)](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4466r2.html)
+    - C++26で、`using`宣言がそれ自身の名前空間スコープへ宣言を引き上げている場合に限り、その名前へ`^^`を適用できるようになった。
