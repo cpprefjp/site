@@ -43,7 +43,6 @@ C++26とは、2026年中に改訂される予定の、C++バージョンの通�
 |----------|------|
 | [関数宣言を削除する理由を指定できるようにする](/lang/cpp26/delete_reason.md) | `f() = delete("reason");` |
 | [契約プログラミングをサポートする](/lang/cpp26/contracts.md) | 関数の事前条件、事後条件、不変条件を記述できるようにする |
-| [契約アサーションに`enforced`ラベルを指定できるようにする](/lang/cpp26/contracts.md) | `pre<std::contracts::controls::enforced>(x > 0)`のようにラベルを指定して、その契約アサーションの評価セマンティクスを終了セマンティクス (`enforce`、`quick_enforce`) に限定する |
 
 
 ### クラス

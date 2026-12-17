@@ -16,6 +16,8 @@ C++26では、関数の正確な動作を明示的に指定でき、プログラ
 
 この機能は、関数のインターフェースに対する期待値を明確にする役割があり、バグの早期発見、コードの可読性向上に寄与することが期待されている。
 
+また、個々の契約アサーションに`enforced`ラベルを指定すると、コンパイルオプションで契約チェックを無効にした翻訳単位でもその契約アサーションはチェックされ、違反時にプログラムが終了する。バッファの境界チェックや権限の確認のように、すり抜けられるとセキュリティ上の問題になる条件を、利用者のビルド設定によらず必ずチェックさせられる。
+
 ## 仕様
 ### キーワード
 `pre`、`post`は文脈依存キーワードである。これらは`override`や`final`と同様に、特定の文脈でのみ特別な意味を持つ。`contract_assert`は完全なキーワードである。
@@ -397,6 +399,76 @@ int f()
 #### 定数評価
 契約アサーションは定数評価中にも評価できる。定数評価中、契約違反ハンドラは呼び出されない。代わりに、チェックセマンティクスで契約違反が識別されると、定数評価は失敗する。
 
+### 契約アサーションのラベル指定
+契約アサーション導入子 (`pre`、`post`、`contract_assert`) のあとに`<`と`>`で囲んで[`std::contracts::controls::enforced`](/reference/contracts/controls/enforced.md)を指定すると、その契約アサーションは、コンパイルオプションで契約チェックを無効にした翻訳単位でもチェックされる。
+
+```cpp
+#include <contracts>
+
+int f(int x)
+  pre<std::contracts::controls::enforced>(x > 0)
+  post<std::contracts::controls::enforced>(r : r > 0)
+{
+  contract_assert<std::contracts::controls::enforced>(x < 100);
+  return x;
+}
+```
+
+`-fcontract-evaluation-semantic=ignore`のように翻訳単位全体のチェックを無効にしても、このラベルを指定した契約アサーションだけは評価され、違反した場合はプログラムが終了する。`observe`を指定した場合も、違反を報告したあとに処理が継続することはない。
+
+評価セマンティクスの用語でいうと、ラベルを指定した契約アサーションは終了セマンティクス (`enforce`、`quick-enforce`) のいずれかで評価される。どちらが選ばれるかは処理系定義である。
+
+- 指定できるラベルは[`std::contracts::controls::enforced`](/reference/contracts/controls/enforced.md)のみである
+- ラベル名は通常の名前探索で解決されるため、[`<contracts>`](/reference/contracts.md)ヘッダのインクルードが必要となる。名前空間の別名や`using`指令も使用できる
+- ラベルとして指定する*id-expression*は、型依存・値依存であってはならない
+- 同じ関数の再宣言どうしで、ラベルを指定しているものとしていないものが混在する場合、そのプログラムは不適格となる
+- このラベルは、バッファの境界チェックや権限の確認のように、すり抜けられるとセキュリティ上の問題になる条件に指定する。一方、チェックのコストを払えない場面で無効化できることは契約プログラミングの利点であるため、すべての契約アサーションに付けるべきではない
+
+```cpp
+void foo(int x) pre(x > 0);
+void foo(int x) pre<std::contracts::controls::enforced>(x > 0); // コンパイルエラー！ラベルの有無が一致しない
+```
+
+
+#### 名前の短縮
+`std::contracts::controls::enforced`は毎回書くには長いため、通常の名前探索で解決されることを利用して短縮できる。
+
+```cpp
+#include <contracts>
+
+// (a) using宣言で名前だけを取り込む
+using std::contracts::controls::enforced;
+int a(int x) pre<enforced>(x > 0) { return x; }
+
+// (b) 名前空間の別名を定義する
+namespace ctl = std::contracts::controls;
+int b(int x) pre<ctl::enforced>(x > 0) { return x; }
+
+// (c) using指令で名前空間全体を取り込む
+using namespace std::contracts::controls;
+int c(int x) pre<enforced>(x > 0) { return x; }
+```
+
+ヘッダで使う場合は、インクルードしたすべての翻訳単位に名前を持ち込まないよう、(a) の`using`宣言を自分の名前空間の中で行うか、完全修飾名をそのまま書くのがよい。(c) の`using`指令をヘッダの名前空間スコープで書くことは避ける。
+
+`contract_assert`文であれば関数の中で`using`宣言できるため、影響範囲をその関数に限定できる。
+
+```cpp
+int f(int x)
+{
+  using std::contracts::controls::enforced;
+  contract_assert<enforced>(x > 0);
+  return x;
+}
+```
+
+自分で別名の変数を用意することはできない。ラベルとして指定できるのは`std::contracts::controls::enforced`そのものを表す*id-expression*に限られる。
+
+```cpp
+constexpr auto my_enforced = std::contracts::controls::enforced; // コンパイルエラー！
+```
+
+
 ### 契約違反ハンドラ
 
 #### ハンドラの定義
@@ -448,7 +520,7 @@ void handle_contract_violation(const std::contracts::contract_violation& violati
 ### 標準ライブラリAPI
 
 #### &lt;contracts&gt;ヘッダー
-C++26では、契約プログラミングをサポートするために`<contracts>`ヘッダーが導入される。このヘッダーには以下の型と関数が含まれる。
+C++26では、契約プログラミングをサポートするために`<contracts>`ヘッダーが導入される。このヘッダーには以下の型・関数・変数が含まれる。
 
 #### 列挙型
 
@@ -584,7 +656,8 @@ void f(int x) pre(might_throw(x));  // 例外発生時は契約違反
 g++ -std=c++26 -fcontracts -fcontract-evaluation-semantic=observe main.cpp
 ```
 
-- 評価セマンティクスは、コンパイル時に翻訳単位ごとに決定される。契約アサーションごとに指定する方法や、実行時に切り替える方法は提供されていない
+- 評価セマンティクスは、コンパイル時に翻訳単位ごとに決定される。契約アサーションごとにセマンティクスを選ぶ方法や、実行時に切り替える方法は提供されていない
+    - ただし[`enforced`ラベル](/reference/contracts/controls/enforced.md)を指定すると、その契約アサーションに限って終了セマンティクスへ限定できる
     - 翻訳単位ごとに異なるセマンティクスを指定した場合、関数を定義した翻訳単位のセマンティクスが適用される
 - 契約違反ハンドラのデフォルトの実装は`libstdc++exp`ライブラリが提供する。このライブラリは、コマンドラインに`-fcontracts`を指定した場合に自動的にリンクされる。`-std=c++26`によって暗黙に有効化した場合はリンクされないため、`-lstdc++exp`オプションを指定する必要がある
 - GCC 15以前の`-fcontracts`は、C++26に採用されたP2900とは異なる仕様 (N4820、P1332、P1429) の実験的な実装であり、`-fcontract-build-level`や`-fcontract-role`などの別のオプションを提供していた
@@ -778,6 +851,7 @@ int main() {
 - [`std::contracts::assertion_kind`](/reference/contracts/assertion_kind.md)
 - [`std::contracts::evaluation_semantic`](/reference/contracts/evaluation_semantic.md)
 - [`std::contracts::detection_mode`](/reference/contracts/detection_mode.md)
+- [`std::contracts::controls::enforced`](/reference/contracts/controls/enforced.md)
 - [C++29 仮想関数への事前条件・事後条件の指定を許可](/lang/cpp29/contracts_for_virtual_functions.md)
 
 
@@ -785,3 +859,5 @@ int main() {
 - [P2900R14 `Contracts for C++`](https://open-std.org/jtc1/sc22/wg21/docs/papers/2025/p2900r14.pdf)
 - [P3886R0 Wording for AT1-057](https://open-std.org/jtc1/sc22/wg21/docs/papers/2025/p3886r0.pdf)
     - C++26で、契約違反ハンドラを置き換えられるかを検出する機能テストマクロ`__cpp_lib_replaceable_contract_violation_handler`が追加された
+- [P4451R2 Early Adoption of an Always-Enforced Label](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4451r2.pdf)
+    - C++26で、契約アサーションの評価セマンティクスを終了セマンティクスに限定する`std::contracts::controls::enforced`ラベルが追加された
