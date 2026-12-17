@@ -234,6 +234,7 @@
 | [`bit_repeat`](simd/bit_repeat.md) | 各要素の最下位`l`ビットのパターンを幅いっぱいに繰り返す (function template) | C++29 |
 | [`shl`](simd/shl.md) | 各要素を論理左シフトする (function template) | C++29 |
 | [`shr`](simd/shr.md) | 各要素を論理右シフトする (function template) | C++29 |
+| [`clmul`](simd/clmul.md) | 各要素をキャリーなし乗算する (function template) | C++29 |
 
 ## 複素数
 

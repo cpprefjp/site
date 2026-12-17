@@ -69,6 +69,15 @@
 | [`saturating_cast`](numeric/saturating_cast.md) | 飽和演算あり型キャスト | C++26 |
 
 
+## キャリーなし乗算
+
+| 名前 | 説明 | 対応バージョン |
+|------|------|-------|
+| [`clmul`](numeric/clmul.md) | キャリーなし乗算`x * y`の結果の下位半分 (function template) | C++29 |
+| [`widening_clmul`](numeric/widening_clmul.md) | キャリーなし乗算`x * y`を切り捨てずに計算する (function template) | C++29 |
+| [`wide_result`](numeric/wide_result.md) | 2倍の幅の整数値を上位半分と下位半分の組で表すクラス (class template) | C++29 |
+
+
 ## 関連項目
 - [`<algorithm>`](/reference/algorithm.md)
     - より汎用的なアルゴリズム
@@ -77,3 +86,5 @@
 ## 参照
 - [P2976R1 Freestanding Library: algorithm, numeric, and random](https://open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2976r1.html)
     - C++26で、`<numeric>`の大部分（実行ポリシーをとる並列アルゴリズムを除く）がフリースタンディング処理系に対応した
+- [P3642R8 Carry-less product: `std::clmul`](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3642r8.html)
+    - C++29で、キャリーなし乗算の`clmul()`・`widening_clmul()`と`wide_result`クラスが追加された

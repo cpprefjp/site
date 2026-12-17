@@ -32,6 +32,7 @@
 | マクロ名 | 値 | 機能 | ヘッダ |
 |----------|----|------|--------|
 |`__cpp_lib_bitops`|`202607L`|[`<bit>`](/reference/bit.md)に、ビット列を操作する[`std::bit_reverse()`](/reference/bit/bit_reverse.md)・[`std::bit_repeat()`](/reference/bit/bit_repeat.md)・[`std::bit_compress()`](/reference/bit/bit_compress.md)・[`std::bit_expand()`](/reference/bit/bit_expand.md)関数と、シフト量が負であってもビット幅以上であっても未定義動作にならないシフト[`std::shl()`](/reference/bit/shl.md)・[`std::shr()`](/reference/bit/shr.md)関数を追加|[`<bit>`](/reference/bit.md)|
+|`__cpp_lib_clmul`|`202611L`|[`<numeric>`](/reference/numeric.md)に、キャリーなし乗算を行う[`std::clmul()`](/reference/numeric/clmul.md)・[`std::widening_clmul()`](/reference/numeric/widening_clmul.md)関数と[`std::wide_result`](/reference/numeric/wide_result.md)クラスを追加|[`<numeric>`](/reference/numeric.md)|
 |`__cpp_lib_expected`|`202606L`|[`std::expected`](/reference/expected/expected.md)に、エラー値を保持しているかを判定する[`has_error()`](/reference/expected/expected/has_error.md)メンバ関数を追加|[`<expected>`](/reference/expected.md)|
 |`__cpp_lib_hazard_pointer`|`202606L`|[`<hazard_pointer>`](/reference/hazard_pointer.md)に、複数のハザードポインタをまとめて構築・破棄する[`std::make_hazard_pointer_batch()`](/reference/hazard_pointer/make_hazard_pointer_batch.md)関数と[`std::clear_hazard_pointer_batch()`](/reference/hazard_pointer/clear_hazard_pointer_batch.md)関数を追加|[`<hazard_pointer>`](/reference/hazard_pointer.md)|
 |`__cpp_lib_map_lookup`|`202606L`|[`std::map`](/reference/map/map.md)・[`std::unordered_map`](/reference/unordered_map/unordered_map.md)・[`std::flat_map`](/reference/flat_map/flat_map.md)に、指定したキーを持つ要素を`optional`として取得する`lookup()`メンバ関数を追加|[`<map>`](/reference/map.md), [`<unordered_map>`](/reference/unordered_map.md), [`<flat_map>`](/reference/flat_map.md)|
@@ -39,6 +40,7 @@
 |`__cpp_lib_pointer_tag_pair`|`202606L`|[`<memory>`](/reference/memory.md)に、ポインタの下位ビットへタグ値を格納する[`std::pointer_tag_pair`](/reference/memory/pointer_tag_pair.md)を追加|[`<memory>`](/reference/memory.md)|
 |`__cpp_lib_simd`|`202606L`|[`<simd>`](/reference/simd.md)に、SIMDデータ用の連番を生成する[`std::simd::iota`](/reference/simd/iota.md)変数テンプレートなどを追加|[`<simd>`](/reference/simd.md)|
 |`__cpp_lib_simd_bitops`|`202607L`|[`<simd>`](/reference/simd.md)に、ビット列を操作する[`bit_reverse()`](/reference/simd/bit_reverse.md)・[`bit_repeat()`](/reference/simd/bit_repeat.md)・[`bit_compress()`](/reference/simd/bit_compress.md)・[`bit_expand()`](/reference/simd/bit_expand.md)関数と、未定義動作にならないシフト[`shl()`](/reference/simd/shl.md)・[`shr()`](/reference/simd/shr.md)関数を追加|[`<simd>`](/reference/simd.md)|
+|`__cpp_lib_simd_clmul`|`202611L`|[`<simd>`](/reference/simd.md)に、各要素をキャリーなし乗算する[`clmul()`](/reference/simd/clmul.md)関数を追加|[`<simd>`](/reference/simd.md)|
 |`__cpp_lib_thread_attributes`|`202606L`|[`std::thread`](/reference/thread/thread.md)と[`std::jthread`](/reference/thread/jthread.md)に、スレッド名を設定する[`name_hint`](/reference/thread/thread/name_hint.md)とスタックサイズを設定する[`stack_size_hint`](/reference/thread/thread/stack_size_hint.md)のスレッド属性を追加|[`<thread>`](/reference/thread.md)|
 |`__cpp_lib_to_chars`|`202606L`|[`std::to_chars()`](/reference/charconv/to_chars.md)の浮動小数点数に対する既定表現を、値の範囲によって固定小数表記と指数表記を選択するよう変更|[`<charconv>`](/reference/charconv.md)|
 |`__cpp_lib_view_interface`|`202606L`|[`std::ranges::view_interface`](/reference/ranges/view_interface.md)に、範囲チェックをともなって要素へアクセスする[`at()`](/reference/ranges/view_interface/at.md)メンバ関数を追加|[`<ranges>`](/reference/ranges.md)|
@@ -89,3 +91,5 @@
     - C++29で`__cpp_lib_to_chars`が`202606L`に更新された
 - [P3052R2 `view_interface::at()`](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3052r2.html)
     - C++29で`__cpp_lib_view_interface`が追加された
+- [P3642R8 Carry-less product: `std::clmul`](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3642r8.html)
+    - C++29で`__cpp_lib_clmul`と`__cpp_lib_simd_clmul`が追加された

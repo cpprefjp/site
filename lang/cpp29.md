@@ -115,7 +115,7 @@ C++29とは、2029年中に改訂される予定の、C++バージョンの通�
 - [`std::optional`](/reference/optional/optional.md)クラスに、値を保持していればその値へのポインタ、保持していなければヌルポインタを返す[`get_ptr()`](/reference/optional/optional/get_ptr.md.nolink)メンバ関数を追加
 
 ### 数値
-- [`<numeric>`](/reference/numeric.md)に、キャリーなし乗算（GF(2)上の多項式乗算）を行う[`std::clmul()`](/reference/numeric/clmul.md.nolink)関数と[`std::widening_clmul()`](/reference/numeric/widening_clmul.md.nolink)関数、その結果を上位ビットと下位ビットの組で表す[`std::wide_result`](/reference/numeric/wide_result.md.nolink)クラスを追加
+- [`<numeric>`](/reference/numeric.md)に、キャリーなし乗算（GF(2)上の多項式乗算）を行う[`std::clmul()`](/reference/numeric/clmul.md)関数と[`std::widening_clmul()`](/reference/numeric/widening_clmul.md)関数、その結果を上位半分と下位半分の組で表す[`std::wide_result`](/reference/numeric/wide_result.md)クラスを追加
 
 ### メモリ
 - [`<memory>`](/reference/memory.md)ヘッダに、ポインタのタグ付けを行う[`std::pointer_tag_pair`](/reference/memory/pointer_tag_pair.md)クラスとその関連機能を追加
@@ -133,6 +133,7 @@ C++29とは、2029年中に改訂される予定の、C++バージョンの通�
     - 指定したマスクで立っている一のビットを下位に詰める[`std::simd::bit_compress()`](/reference/simd/bit_compress.md)関数
     - 下位ビットを指定したマスクが立っている位置へ展開する[`std::simd::bit_expand()`](/reference/simd/bit_expand.md)関数
     - 未定義動作にならないビットシフト[`std::simd::shl()`](/reference/simd/shl.md)関数と[`std::simd::shr()`](/reference/simd/shr.md)関数
+- 各要素をキャリーなし乗算する[`std::simd::clmul()`](/reference/simd/clmul.md)関数を追加
 - [`<hazard_pointer>`](/reference/hazard_pointer.md)に、複数のハザードポインタをまとめて構築・破棄する[`std::make_hazard_pointer_batch()`](/reference/hazard_pointer/make_hazard_pointer_batch.md)関数と[`std::clear_hazard_pointer_batch()`](/reference/hazard_pointer/clear_hazard_pointer_batch.md)関数を追加
 - [`<hazard_pointer>`](/reference/hazard_pointer.md)に、回収を待ち合わせるための[`std::hazard_pointer_cohort`](/reference/hazard_pointer/hazard_pointer_cohort.md.nolink)クラスと、保護されていないオブジェクトの回収を試みる[`std::hazard_pointer_try_reclamation()`](/reference/hazard_pointer/hazard_pointer_try_reclamation.md.nolink)関数を追加。あわせて[`std::hazard_pointer_obj_base`](/reference/hazard_pointer/hazard_pointer_obj_base.md)クラスに、回収予約先のコホートを指定する[`retire_to_cohort()`](/reference/hazard_pointer/hazard_pointer_obj_base/retire_to_cohort.md.nolink)メンバ関数を追加
 
