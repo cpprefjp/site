@@ -112,6 +112,7 @@ namespace std {
 | [`has_value`](optional/has_value.md)   | 有効な値を保持しているかを判定する | C++17 |
 | [`value`](optional/value.md)           | 有効値を取得する | C++17 |
 | [`value_or`](optional/value_or.md)     | 有効値もしくは指定された無効値を取得する | C++17 |
+| [`get_ptr`](optional/get_ptr.md)       | 有効値へのポインタを取得する | C++29 |
 
 
 ### モナド操作
@@ -308,6 +309,8 @@ not found
 - [P0798R8 Monadic operations for std::optional](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p0798r8.html)
 - [P2988R12 `std::optional<T&>`](https://open-std.org/jtc1/sc22/wg21/docs/papers/2025/p2988r12.pdf)
     - C++26で参照型`T&`に対する部分特殊化を追加
+- [P4189R0 `get()`ing the pointer from `optional`](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4189r0.html)
+    - C++29で、有効値へのポインタを取得する[`get_ptr()`](optional/get_ptr.md)メンバ関数が追加された
 - [P3836R2 `optional<T&>` Should Be Trivially Copyable](https://open-std.org/jtc1/sc22/wg21/docs/papers/2025/p3836r2.html)
     - C++26で`optional<T&>`がトリビアルコピー可能であることを保証
 - [LWG Issue 4308. `std::optional<T&>::iterator` can't be a contiguous iterator for some `T`](https://cplusplus.github.io/LWG/issue4308)

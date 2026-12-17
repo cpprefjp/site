@@ -112,7 +112,7 @@ C++29とは、2029年中に改訂される予定の、C++バージョンの通�
 - Rangeから開始位置と終了位置を指定して部分Rangeを取り出す[`std::views::slice`](/reference/ranges/slice_view.md.nolink)アダプタを追加
 
 ### ユーティリティ
-- [`std::optional`](/reference/optional/optional.md)クラスに、値を保持していればその値へのポインタ、保持していなければヌルポインタを返す[`get_ptr()`](/reference/optional/optional/get_ptr.md.nolink)メンバ関数を追加
+- [`std::optional`](/reference/optional/optional.md)クラスに、値を保持していればその値へのポインタ、保持していなければヌルポインタを返す[`get_ptr()`](/reference/optional/optional/get_ptr.md)メンバ関数を追加
 
 ### 数値
 - [`<numeric>`](/reference/numeric.md)に、キャリーなし乗算（GF(2)上の多項式乗算）を行う[`std::clmul()`](/reference/numeric/clmul.md)関数と[`std::widening_clmul()`](/reference/numeric/widening_clmul.md)関数、その結果を上位半分と下位半分の組で表す[`std::wide_result`](/reference/numeric/wide_result.md)クラスを追加
