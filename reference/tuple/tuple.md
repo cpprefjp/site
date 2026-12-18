@@ -20,6 +20,9 @@ namespace std {
 ## 備考
 - C++17 : すべての要素型がトリビアルに破棄可能（`(`[`is_trivially_destructible_v`](/reference/type_traits/is_trivially_destructible.md)`<Types> && ...)`が`true`）である場合、`tuple`のデストラクタもトリビアルなデストラクタとなる
     - これにより`tuple`はリテラル型となり、定数式で使用できる
+- C++26 : `Types`のすべての型が[構造的型](/lang/cpp20/class_types_in_non-type_template_parameters.md)である場合、`tuple`も構造的型として指定され、定数テンプレートパラメータとして使用できる。2つの値`x`と`y`は、すべての`I`について以下のいずれかが成り立つ場合に限り、テンプレート引数として同値となる
+    - `Types...[I]`が参照型であり、[`get<I>(x)`](tuple/get.md)と[`get<I>(y)`](tuple/get.md)が同一のオブジェクトもしくは関数を指す
+    - そうでなく、[`get<I>(x)`](tuple/get.md)と[`get<I>(y)`](tuple/get.md)が参照するオブジェクトがテンプレート引数として同値である
 
 
 ## メンバ関数
@@ -252,6 +255,30 @@ after  a: i=1, d=1
 after  b: i=0, d=0
 ```
 
+### 定数テンプレートパラメータとして使用する (C++26)
+```cpp example
+#include <print>
+#include <tuple>
+
+template <std::tuple<int, char> Config>
+struct Printer {
+  static void print() {
+    std::println("{} {}", std::get<0>(Config), std::get<1>(Config));
+  }
+};
+
+int main() {
+  Printer<{3, 'a'}>::print();
+}
+```
+* std::get[link tuple/get.md]
+
+#### 出力
+```
+3 a
+```
+
+
 ## バージョン
 ### 言語
 - C++11
@@ -266,6 +293,7 @@ after  b: i=0, d=0
 - [`std::pair`](/reference/utility/pair.md)
 - [C++17 構造化束縛](/lang/cpp17/structured_bindings.md)
 - [C++26 コンパイル時のタプルやリストを展開処理する`template for`文](/lang/cpp26/expansion_statements.md)
+- [C++26 標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md)
 
 ## 参照
 - [タプル - Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%BF%E3%83%97%E3%83%AB)
@@ -273,3 +301,5 @@ after  b: i=0, d=0
 - [LWG Issue 2796. `tuple` should be a literal type](https://cplusplus.github.io/LWG/issue2796)
     - C++17で、全ての要素型がトリビアルに破棄可能な場合は`tuple`のデストラクタもトリビアルになることが明記され、リテラル型として定数式で使用できることが保証された
     - この修正は欠陥報告(DR)であり、C++11以降に遡及して適用される。処理系は当初からデストラクタを宣言しておらず（暗黙定義のトリビアルなデストラクタを持つ）挙動は変わらない、規格の記載漏れの補完であるため
+- [P3861R1 Pragmatic approach to standard structural types](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf)
+    - C++26で、要素型がすべて構造的型である場合にこのクラスも構造的型として指定され、定数テンプレートパラメータとして使用できるようになった

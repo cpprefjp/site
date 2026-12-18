@@ -72,7 +72,13 @@ namespace std {
 
 
 ## 備考
-このクラスの前身となった[Boost Optional Library](https://boost.org/libs/optional)では、`optional<int&>`のように左辺値参照を要素型とした場合に、無効値の領域を最適化する機能が入っていた。
+- このクラスの前身となった[Boost Optional Library](https://boost.org/libs/optional)では、`optional<int&>`のように左辺値参照を要素型とした場合に、無効値の領域を最適化する機能が入っていた。
+- C++26 : `T`が[構造的型](/lang/cpp20/class_types_in_non-type_template_parameters.md)である場合、`optional<T>`も構造的型として指定され、定数テンプレートパラメータとして使用できる。2つの値`x`と`y`は、以下のいずれかが成り立つ場合に限り、テンプレート引数として同値となる
+    - `x.`[`has_value()`](optional/has_value.md)と`y.`[`has_value()`](optional/has_value.md)がともに`false`である
+    - ともに`true`であり、保持している値がテンプレート引数として同値である
+- C++26 : `optional<T&>`も構造的型として指定される。2つの値`x`と`y`は、以下のいずれかが成り立つ場合に限り、テンプレート引数として同値となる
+    - `x.`[`has_value()`](optional/has_value.md)と`y.`[`has_value()`](optional/has_value.md)がともに`false`である
+    - ともに`true`であり、`*x`と`*y`が同一のオブジェクトもしくは関数を指す
 
 
 ## メンバ関数
@@ -277,6 +283,36 @@ not found
 ```
 
 
+### 定数テンプレートパラメータとして使用する (C++26)
+```cpp example
+#include <print>
+#include <optional>
+
+template <std::optional<int> Limit>
+struct Buffer {
+  static void print() {
+    if (Limit) {
+      std::println("limit={}", Limit.value());
+    }
+    else {
+      std::println("unlimited");
+    }
+  }
+};
+
+int main() {
+  Buffer<{256}>::print();
+  Buffer<{}>::print();
+}
+```
+
+#### 出力
+```
+limit=256
+unlimited
+```
+
+
 ## バージョン
 ### 言語
 - C++17
@@ -285,6 +321,10 @@ not found
 - [Clang](/implementation.md#clang): 4.0.1 [mark verified]
 - [GCC](/implementation.md#gcc): 7.2 [mark verified]
 - [Visual C++](/implementation.md#visual_cpp): ??
+
+
+## 関連項目
+- [C++26 標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md)
 
 
 ## 参照
@@ -315,3 +355,5 @@ not found
     - C++26で`optional<T&>`がトリビアルコピー可能であることを保証
 - [LWG Issue 4308. `std::optional<T&>::iterator` can't be a contiguous iterator for some `T`](https://cplusplus.github.io/LWG/issue4308)
     - C++26で、`optional<T&>`のイテレータ／メンバ型`iterator`が、`T`が未知境界の配列でないオブジェクト型である場合にのみ提供されるよう制限された
+- [P3861R1 Pragmatic approach to standard structural types](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf)
+    - C++26で、`T`が構造的型である場合にこのクラスも構造的型として指定され、定数テンプレートパラメータとして使用できるようになった

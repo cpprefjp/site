@@ -33,6 +33,8 @@ C++11以降での[汎用的な定数式`constexpr`](/lang/cpp11/constexpr.md)の
 
 - [スカラ型](/reference/type_traits/is_scalar.md)
 - [左辺値参照型](/reference/type_traits/is_lvalue_reference.md)
+- C++26 : ライブラリ節が構造的型として指定したクラス型
+    - [C++26 標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md)
 - 以下の特徴をもつリテラルクラス型：
     - すべての基本クラスと非静的メンバ変数が`public`かつ非`mutable`であり、
     - すべての基本クラスと非静的メンバ変数が構造的型もしくはその (多次元) 配列である
@@ -187,8 +189,11 @@ hello
 
 ## <a id="relative-page" href="#relative-page">関連項目</a>
 - [C++17 非型テンプレートパラメータの`auto`宣言](/lang/cpp17/declaring_non-type_template_arguments_with_auto.md)
+- [C++26 標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md)
 
 
 ## 参照
 - [P0732R2 Class Types in Non-Type Template Parameters](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2018/p0732r2.pdf)
 - [P1907R1 Inconsistencies with non-type template parameters](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p1907r1.html)
+- [P3861R1 Pragmatic approach to standard structural types](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf)
+    - C++26で、構造的型の分類に「ライブラリ節が構造的型として指定したクラス型」が追加された

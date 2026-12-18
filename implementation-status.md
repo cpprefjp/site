@@ -343,7 +343,7 @@
 | P3769R1: [配置newの解放処理を明確化](/lang/cpp26/clarifying_placement_new_deallocation.md) | 配置`new`で確保したメモリの解放処理の取り扱いに関するルールを明確化する | 17 | | | |
 | P4466R2: [同じ名前空間スコープのusing宣言を通したリフレクションを許可](/lang/cpp26/reflection.md) | using宣言が自身の名前空間スコープの宣言を導入している場合に限り、その名前へのリフレクション`^^`を許可する | 17 | | | |
 | P4451R2: [契約アサーションに`enforced`ラベルを指定できるようにする](/lang/cpp26/contracts.md) | ラベルを指定した契約アサーションは、コンパイルオプションで契約チェックを無効にした翻訳単位でもチェックされ、違反時にプログラムが終了する | 17 | | | |
-| P3861R1: [標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md.nolink) | 構造的型の分類に「ライブラリ節が構造的型として指定したクラス型」を追加する | 17 | 24 (partial): コンパイラ側の`[[gnu::structural_type]]`属性のみ。libc++の型は未指定 | | |
+| P3861R1: [標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md) | 構造的型の分類に「ライブラリ節が構造的型として指定したクラス型」を追加する | 17 | 24 (partial): コンパイラ側の`[[gnu::structural_type]]`属性のみ。libc++の型は未指定 | | |
 
 
 各処理系のC++26実装状況ページ：

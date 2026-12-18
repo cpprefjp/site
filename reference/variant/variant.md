@@ -65,6 +65,12 @@ std::visit([](auto& x) {
 - `Types...`が空ではないこと
 
 
+## 備考
+- C++26 : `Types`のすべての型が[構造的型](/lang/cpp20/class_types_in_non-type_template_parameters.md)である場合、`variant`も構造的型として指定され、定数テンプレートパラメータとして使用できる。2つの値`x`と`y`は、`x.`[`index()`](variant/index.md)` == y.`[`index()`](variant/index.md)が`true`であり、かつ以下のいずれかが成り立つ場合に限り、テンプレート引数として同値となる
+    - `x.`[`valueless_by_exception()`](variant/valueless_by_exception.md)が`true`である
+    - `I`を`x.`[`index()`](variant/index.md)として、[`get<I>(x)`](variant/get.md)と[`get<I>(y)`](variant/get.md)が参照するオブジェクトがテンプレート引数として同値である
+
+
 ## メンバ関数
 ### 構築・破棄
 
@@ -215,6 +221,32 @@ Hello
 ```
 
 
+### 定数テンプレートパラメータとして使用する (C++26)
+```cpp example
+#include <print>
+#include <variant>
+
+template <std::variant<int, char> Value>
+struct Printer {
+  static void print() {
+    std::visit([](auto x) { std::println("{}", x); }, Value);
+  }
+};
+
+int main() {
+  Printer<{3}>::print();
+  Printer<{'a'}>::print();
+}
+```
+* std::visit[link visit.md]
+
+#### 出力
+```
+3
+a
+```
+
+
 ## バージョン
 ### 言語
 - C++17
@@ -223,6 +255,10 @@ Hello
 - [Clang](/implementation.md#clang): 4.0 [mark verified]
 - [GCC](/implementation.md#gcc): 7.3 [mark verified]
 - [Visual C++](/implementation.md#visual_cpp): ??
+
+
+## 関連項目
+- [C++26 標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md)
 
 
 ## 参照
@@ -252,3 +288,5 @@ Hello
 - [LWG Issue 2901. `variant`s cannot properly support allocators](https://cplusplus.github.io/LWG/issue2901)
     - C++17の策定中に、アロケータ対応のコンストラクタと`uses_allocator`の特殊化が削除された（公開されたC++17にはこれらは存在しない）。`variant`は後続の値の代入で構築時のアロケータが失われるため、適切なアロケータ対応ができないという理由による
 - [LWG Issue 3196. `std::optional<T>` is ill-formed is `T` is an array](https://wg21.cmeerw.net/lwg/issue3196)
+- [P3861R1 Pragmatic approach to standard structural types](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf)
+    - C++26で、要素型がすべて構造的型である場合にこのクラスも構造的型として指定され、定数テンプレートパラメータとして使用できるようになった

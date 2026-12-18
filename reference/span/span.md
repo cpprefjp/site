@@ -57,6 +57,8 @@ namespace std {
 
 ### 備考
 - `std::span`が参照する範囲`[s.`[`data()`](span/data.md)`, s.`[`data()`](span/data.md) `+ s.`[`size()`](span/size.md)`)`に含まれるポインタを無効にする操作を行った場合、`std::span`オブジェクトのメンバ関数から返されるその範囲のポインタ、イテレータ、`*this`以外の参照が無効になる
+- C++26 : このクラスは[構造的型](/lang/cpp20/class_types_in_non-type_template_parameters.md)として指定されており、定数テンプレートパラメータとして使用できる。2つの値`s1`と`s2`は、`s1.`[`size()`](span/size.md)と`s2.`[`size()`](span/size.md)、`s1.`[`data()`](span/data.md)と`s2.`[`data()`](span/data.md)がそれぞれテンプレート引数として同値である場合に限り、テンプレート引数として同値となる
+    - 参照先の要素の値ではなくポインタの値で判定されるため、同じ内容をもつ別の配列を参照している場合は同値とならない
 
 
 
@@ -258,6 +260,35 @@ int main()
 ```
 
 
+### 定数テンプレートパラメータとして使用する (C++26)
+```cpp example
+#include <print>
+#include <span>
+
+inline constexpr int table[] = {1, 2, 3, 4};
+
+template <std::span<const int> Data>
+struct Sum {
+  static constexpr int value = [] {
+    int sum = 0;
+    for (int x : Data) {
+      sum += x;
+    }
+    return sum;
+  }();
+};
+
+int main() {
+  std::println("{}", Sum<{table}>::value);
+}
+```
+
+#### 出力
+```
+10
+```
+
+
 ## バージョン
 ### 言語
 - C++20
@@ -266,6 +297,10 @@ int main()
 - [Clang](/implementation.md#clang): 9.0 [mark verified]
 - [GCC](/implementation.md#gcc): 10.1 [mark verified]
 - [Visual C++](/implementation.md#visual_cpp): 2019 Update 6 [mark verified]
+
+
+## 関連項目
+- [C++26 標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md)
 
 
 ## 参照
@@ -286,3 +321,5 @@ int main()
 - [Require `span` & `basic_string_view` to be Trivially Copyable](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p2251r1.pdf)
     - C++23から、トリビアルコピー可能が保証される。
 - [P2278R4 `cbegin` should always return a constant iterator](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2278r4.html)
+- [P3861R1 Pragmatic approach to standard structural types](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf)
+    - C++26で、このクラスが構造的型として指定され、定数テンプレートパラメータとして使用できるようになった

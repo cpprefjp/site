@@ -35,6 +35,11 @@ string_view hello = sv.substr(0, 5); // 先頭5文字を抽出する
 このクラスは、[トリビアルコピー可能](/reference/type_traits/is_trivially_copyable.md)である（C++23）
 
 
+## 備考
+- C++26 : このクラスは[構造的型](/lang/cpp20/class_types_in_non-type_template_parameters.md)として指定されており、定数テンプレートパラメータとして使用できる。2つの値`s1`と`s2`は、`s1.`[`size()`](basic_string_view/size.md)と`s2.`[`size()`](basic_string_view/size.md)、`s1.`[`data()`](basic_string_view/data.md)と`s2.`[`data()`](basic_string_view/data.md)がそれぞれテンプレート引数として同値である場合に限り、テンプレート引数として同値となる
+    - 参照先の文字列の内容ではなくポインタの値で判定されるため、同じ内容をもつ別の配列を参照している場合は同値とならない
+
+
 ## メンバ関数
 ### 構築・破棄
 
@@ -306,6 +311,32 @@ C
 ]
 ```
 
+### 定数テンプレートパラメータとして使用する (C++26)
+```cpp example
+#include <print>
+#include <string_view>
+
+inline constexpr char hello[] = "hello";
+inline constexpr char world[] = "world";
+
+template <std::string_view Name>
+struct Tagged {
+  static void print() { std::println("{}", Name); }
+};
+
+int main() {
+  Tagged<{hello}>::print();
+  Tagged<{world}>::print();
+}
+```
+
+#### 出力
+```
+hello
+world
+```
+
+
 ## バージョン
 ### 言語
 - C++17
@@ -314,6 +345,10 @@ C
 - [Clang](/implementation.md#clang): 4.0 [mark verified]
 - [GCC](/implementation.md#gcc): 7.1 [mark verified]
 - [Visual C++](/implementation.md#visual_cpp): ??
+
+
+## 関連項目
+- [C++26 標準ライブラリの型を構造的型として指定できるようにする](/lang/cpp26/pragmatic_approach_to_standard_structural_types.md)
 
 
 ## 参照
@@ -335,3 +370,5 @@ C
 - [String literals make bad ranges - Andrzej's C++ blog](https://akrzemi1.wordpress.com/2019/09/25/string-literals-make-bad-ranges/)
 - [Require `span` & `basic_string_view` to be Trivially Copyable](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p2251r1.pdf)
     - C++23から、トリビアルコピー可能が保証される。
+- [P3861R1 Pragmatic approach to standard structural types](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf)
+    - C++26で、このクラスが構造的型として指定され、定数テンプレートパラメータとして使用できるようになった

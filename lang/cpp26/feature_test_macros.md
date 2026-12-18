@@ -158,6 +158,7 @@
 |`__cpp_lib_sstream_from_string_view`|`202306L`|[`std::basic_stringstream`](/reference/sstream/basic_stringstream.md)などが[`std::basic_string_view`](/reference/string_view/basic_string_view.md)から構築可能に|[`<sstream>`](/reference/sstream.md)|
 |`__cpp_lib_string_subview`|`202506L`|[`std::basic_string`](/reference/string/basic_string.md)と[`std::basic_string_view`](/reference/string_view/basic_string_view.md)に`subview()`を追加|[`<string>`](/reference/string.md), [`<string_view>`](/reference/string_view.md)|
 |`__cpp_lib_string_view`|`202403L`|[`std::basic_string`](/reference/string/basic_string.md)と[`std::basic_string_view`](/reference/string_view/basic_string_view.md)を連結させる`operator+`を追加|[`<string>`](/reference/string.md), [`<string_view>`](/reference/string_view.md)|
+|`__cpp_lib_structural_types`|`202611L`|[`std::basic_string_view`](/reference/string_view/basic_string_view.md)、[`std::span`](/reference/span/span.md)、[`std::tuple`](/reference/tuple/tuple.md)、[`std::optional`](/reference/optional/optional.md)、[`std::variant`](/reference/variant/variant.md)を[構造的型](/lang/cpp20/class_types_in_non-type_template_parameters.md)として指定し、定数テンプレートパラメータとして使用できるようにする|[`<optional>`](/reference/optional.md), [`<span>`](/reference/span.md), [`<string_view>`](/reference/string_view.md), [`<tuple>`](/reference/tuple.md), [`<variant>`](/reference/variant.md)|
 |`__cpp_lib_submdspan`|`202603L`|[`std::mdspan`](/reference/mdspan/mdspan.md)から部分ビューを取り出す[`std::submdspan()`](/reference/mdspan/submdspan.md)を追加 (`202411L`)。`strided_slice`を[`std::extent_slice`](/reference/mdspan/extent_slice.md)へ改名し、[`std::range_slice`](/reference/mdspan/range_slice.md)を追加 (`202603L`)|[`<mdspan>`](/reference/mdspan.md)|
 |`__cpp_lib_task`|`202506L`||[`<execution>`](/reference/execution.md)|
 |`__cpp_lib_text_encoding`|`202306L`|文字列エンコーディングを識別するライブラリ[`<text_encoding>`](/reference/text_encoding.md)を追加|[`<text_encoding>`](/reference/text_encoding.md)|
@@ -226,3 +227,5 @@
     - C++26で`__cpp_lib_is_within_lifetime`が`202603L`に更新された
 - [P4451R2 Early Adoption of an Always-Enforced Label](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4451r2.pdf)
     - C++26で、契約アサーションを必ずチェックさせる`std::contracts::controls::enforced`ラベルが追加され、`__cpp_contracts`と`__cpp_lib_contracts`が`202611L`に更新された
+- [P3861R1 Pragmatic approach to standard structural types](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf)
+    - C++26で、標準ライブラリの型が構造的型として指定されたことにより、`__cpp_lib_structural_types`が追加された
