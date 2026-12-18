@@ -56,6 +56,10 @@ namespace std::filesystem {
 | `unknown`      | `0xFFFF`           |                     | 権限を指定せずに[`file_status`](file_status.md)オブジェクトを生成した際の、権限不明の状態 |
 
 
+## 備考
+- C++29では[`0`で始まる8進数リテラルが非推奨](/lang/cpp29/octal_literals_with_0o_prefix.md)となったため、C++29以降の規格の文言では各列挙子の値が`0o400`のように`0o`接頭辞付きの8進数リテラルで記載されている。値そのものは変わらない
+
+
 ## 例
 ```cpp example
 #include <iostream>
@@ -98,3 +102,8 @@ owner can write the file
 - [Clang](/implementation.md#clang): 7.0 [mark verified]
 - [GCC](/implementation.md#gcc): 8.1 [mark verified]
 - [Visual C++](/implementation.md#visual_cpp):
+
+
+## 参照
+- [P0085R5 Oo… adding a coherent character sequence to begin octal-literals](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p0085r5.html)
+    - C++29で、規格の文言における各列挙子の値の表記が`0o`接頭辞付きの8進数リテラルへ変更された

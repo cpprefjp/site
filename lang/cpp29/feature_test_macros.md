@@ -15,6 +15,7 @@
 
 | マクロ名 | 値 | 機能 |
 |----------|----|------|
+|`__cpp_0o_octals`|`202611L`|[8進数リテラルに`0o`接頭辞を追加](octal_literals_with_0o_prefix.md)|
 |`__cpp_concepts`|`202606L`|[requires式の複合要件で条件付き`noexcept`指定を許可](conditional_noexcept_specifiers_in_compound_requirements.md)|
 |`__cpp_consteval`|`202606L`|[consteval-only型の規則をconsteval-only値の規則へ置き換え](consteval-only_values.md)|
 |`__cpp_contracts`|`202612L`|[仮想関数への事前条件・事後条件の指定を許可](contracts_for_virtual_functions.md)|
@@ -96,3 +97,5 @@
     - C++29で`__cpp_lib_clmul`と`__cpp_lib_simd_clmul`が追加された
 - [P4189R0 `get()`ing the pointer from `optional`](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4189r0.html)
     - C++29で`__cpp_lib_optional`が`202611L`に更新された
+- [P0085R5 Oo… adding a coherent character sequence to begin octal-literals](https://open-std.org/jtc1/sc22/wg21/docs/papers/2026/p0085r5.html)
+    - C++29で、8進数リテラルの接頭辞`0o`・`0O`が追加されたことにより、`__cpp_0o_octals`が追加された

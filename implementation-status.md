@@ -380,7 +380,7 @@
 | P2414R12: [アトミック操作とvolatileアクセスでの無効なポインタ値の扱いを規定](/lang/cpp29/pointer_lifetime-end_zap_proposed_solutions.md) | アトミックポインタの操作やvolatileアクセスの結果が無効なポインタ値となる場合、整数への往復変換を経た有効なポインタ値になると規定する。解放と並行してポインタを扱うロックフリーアルゴリズムを定義された動作にする | | | | |
 | P3670R4: [テンプレートテンプレートパラメータのパックへのインデックスアクセスを許可](/lang/cpp29/pack_indexing_for_template_names.md) | テンプレートテンプレートパラメータのパックに`TT...[N]`形式でインデックスアクセスできるようにする | | 24 | | |
 | P3540R3: [`#embed`に`offset`パラメータを追加](/lang/cpp29/embed_offset_parameter.md) | `#embed`のパラメータとして、リソースの先頭から指定した要素数を読み飛ばす`offset`を追加する | 17 | | | |
-| P0085R5: [8進数リテラルに`0o`接頭辞を追加](/lang/cpp29/octal_literals_with_0o_prefix.md.nolink) | `0o14`のように接頭辞`0o`・`0O`で8進数リテラルを書けるようにし、従来の`0`で始まる8進数リテラルを非推奨とする | 17 | | | |
+| P0085R5: [8進数リテラルに`0o`接頭辞を追加](/lang/cpp29/octal_literals_with_0o_prefix.md) | `0o14`のように接頭辞`0o`・`0O`で8進数リテラルを書けるようにし、従来の`0`で始まる8進数リテラルを非推奨とする | 17 | | | |
 | P2952R5: [default定義する演算子関数で戻り値型のプレースホルダを許可](/lang/cpp29/deduced_return_types_for_defaulted_operator_functions.md.nolink) | 推論結果が本来の戻り値型と一致する場合に限り、`= default`で定義する演算子関数に`auto`・`auto&`などのプレースホルダ型を書けるようにする | | | | |
 | P3568R4: [ラベルを指定する`break`文・`continue`文を追加](/lang/cpp29/break_label_and_continue_label.md.nolink) | `break ラベル;`・`continue ラベル;`で入れ子になったループや`switch`文の外側へ一度に抜けられるようにする | 17 | | | |
 
